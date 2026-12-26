@@ -1,0 +1,20 @@
+[
+{"id":"k1","jmeno":"Petr Novák","pohlavi":"M","otec":"k2","matka":"k3","narozen":"1985","misto_narozeni":"Jihlava","zijici":true,"stav":"f","hlavni":true},
+{"id":"k2","jmeno":"Jan Novák","pohlavi":"M","otec":"k4","matka":"k5","partneri":["k3"],"narozen":"1955-04-02","misto_narozeni":"Lhotka","povolani":"zámečník","zijici":true,"stav":"f","snatek":"1981-06-20"},
+{"id":"k3","jmeno":"Eva Nováková, roz. Dvořáková","pohlavi":"F","otec":"k6","matka":"k7","partneri":["k2"],"narozen":"1958-09-11","misto_narozeni":"Nová Ves","zijici":true,"stav":"f"},
+{"id":"k4","jmeno":"Josef Novák","pohlavi":"M","otec":"k8","matka":"k9","partneri":["k5"],"narozen":"1925-01-15","misto_narozeni":"Lhotka","zemrel":"1998-03-02","misto_umrti":"Lhotka","povolani":"rolník","stav":"d","snatek":"1950-05-06"},
+{"id":"k5","jmeno":"Marie Nováková, roz. Svobodová","pohlavi":"F","otec":"k10","matka":"k11","partneri":["k4"],"narozen":"1928-07-30","misto_narozeni":"Zahrádky","zemrel":"2010-12-24","misto_umrti":"Lhotka","stav":"d"},
+{"id":"k6","jmeno":"František Dvořák","pohlavi":"M","otec":"k12","matka":"k13","partneri":["k7"],"narozen":"1930-02-20","misto_narozeni":"Nová Ves","zemrel":"2001-08-08","misto_umrti":"Nová Ves","povolani":"kovář","stav":"d"},
+{"id":"k7","jmeno":"Anna Dvořáková, roz. Černá","pohlavi":"F","partneri":["k6"],"narozen":"1932-11-03","misto_narozeni":"Kamenná","zemrel":"2015-01-19","misto_umrti":"Nová Ves","stav":"d"},
+{"id":"k8","jmeno":"Václav Novák","pohlavi":"M","otec":"k16","matka":"k17","partneri":["k9"],"narozen":"1894-10-01","misto_narozeni":"Lhotka","zemrel":"1960-04-12","misto_umrti":"Lhotka","povolani":"sedlák","stav":"d","snatek":"1920-02-03"},
+{"id":"k9","jmeno":"Rosalie Nováková, roz. Králová","pohlavi":"F","partneri":["k8"],"narozen":"1898-05-05","misto_narozeni":"Kamenná","zemrel":"1971-09-09","misto_umrti":"Lhotka","stav":"d"},
+{"id":"k10","jmeno":"Karel Svoboda","pohlavi":"M","partneri":["k11"],"narozen":"1899","misto_narozeni":"Zahrádky","zemrel":"1944","povolani":"tesař","stav":"p"},
+{"id":"k11","jmeno":"Julie Svobodová, roz. Malá","pohlavi":"F","partneri":["k10"],"narozen":"1903","misto_narozeni":"Zahrádky","zemrel":"1980","stav":"d"},
+{"id":"k12","jmeno":"Tomáš Dvořák","pohlavi":"M","partneri":["k13"],"narozen":"1901","misto_narozeni":"Nová Ves","zemrel":"1975","povolani":"kovář","stav":"d"},
+{"id":"k13","jmeno":"Ludmila Dvořáková, roz. Veselá","pohlavi":"F","partneri":["k12"],"narozen":"1905","misto_narozeni":"Lhotka","zemrel":"1979","stav":"d"},
+{"id":"k16","jmeno":"Matěj Novák","pohlavi":"M","otec":"k32","matka":"k33","partneri":["k17"],"narozen":"1860-12-21","misto_narozeni":"Lhotka","zemrel":"1931-02-14","misto_umrti":"Lhotka","povolani":"sedlák","stav":"d"},
+{"id":"k17","jmeno":"Kateřina Nováková, roz. Horáková","pohlavi":"F","partneri":["k16"],"narozen":"1865","misto_narozeni":"Kamenná","zemrel":"1940","stav":"d"},
+{"id":"k32","jmeno":"Jakub Novák","pohlavi":"M","partneri":["k33"],"narozen":"1828","misto_narozeni":"Lhotka","zemrel":"1890","povolani":"chalupník","stav":"d"},
+{"id":"k33","jmeno":"Barbora Nováková, roz. Šťastná","pohlavi":"F","partneri":["k32"],"narozen":"1832","misto_narozeni":"Nová Ves","zemrel":"1899","stav":"p"},
+{"id":"s1","jmeno":"Pavla Nováková","pohlavi":"F","otec":"k2","matka":"k3","narozen":"1988","misto_narozeni":"Jihlava","zijici":true,"stav":"f"}
+]

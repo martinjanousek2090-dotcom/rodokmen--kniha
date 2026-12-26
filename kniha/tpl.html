@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kniha rodu – listy</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#3a332b;font-family:Georgia,'Times New Roman',serif;color:#2b2219}
+header{position:sticky;top:0;z-index:9;background:#f4ecdc;padding:10px 12px;border-bottom:1px solid #cdbb98;font-family:system-ui,-apple-system,sans-serif}
+header h1{font:italic 700 19px Georgia,serif;margin:0 0 6px;color:#7d2418}
+.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.bar input,.bar button,.bar select{font:15px system-ui,sans-serif;padding:7px 10px;border:1px solid #cdbb98;border-radius:8px;background:#fff;color:#2b2219}
+.srch{position:relative;flex:1;min-width:170px;display:flex}.srch input{flex:1}
+#res{position:absolute;left:0;right:0;top:100%;background:#fff;border:1px solid #cdbb98;border-radius:10px;margin-top:4px;max-height:50vh;overflow:auto;box-shadow:0 6px 18px #0003;display:none;z-index:20}
+#res div{padding:9px 12px;border-bottom:1px solid #f0e8d8;cursor:pointer}#res small{color:#7a6b55;margin-left:6px}
+#who{font-size:12.5px;color:#6b5c46;margin-top:5px}
+#book{padding:16px 8px 50px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.pw{position:relative}
+.page{position:absolute;left:0;top:0;transform-origin:0 0;width:794px;height:1123px;overflow:hidden;
+ background:radial-gradient(ellipse at 20% 15%,#f7f0e1 0,transparent 55%),radial-gradient(ellipse at 85% 80%,#efe4cf 0,transparent 60%),#f3ead8;
+ box-shadow:0 3px 14px #0006;padding:58px 62px 70px}
+.rh{font:600 10.5px Georgia,serif;letter-spacing:.32em;text-transform:uppercase;color:#3b3127;border-bottom:1.2px solid #8c7a5c;padding-bottom:9px}
+.chap{margin-top:10px;font:600 10.5px Georgia,serif;letter-spacing:.3em;text-transform:uppercase;color:#9b2f22}
+.tt{font:italic 600 38px Georgia,serif;margin:6px 0 4px;color:#231b13}
+.orn{width:240px;height:16px;display:block;margin-bottom:14px}
+.intro{font:italic 15px/1.5 Georgia,serif;color:#3b3127;margin:0 0 14px}
+.pn{position:absolute;left:0;right:0;bottom:30px;text-align:center;font:600 12px Georgia,serif;letter-spacing:.15em;color:#5a4a36}
+.cap{font:italic 11.5px Georgia,serif;color:#5a4a36;text-align:center;margin-top:8px}
+.hs{margin:0 0 14px;break-inside:avoid}
+.hs h3{font:italic 600 18px Georgia,serif;margin:0 0 2px;color:#231b13}
+.hs .ht{font:600 10px Georgia,serif;letter-spacing:.22em;text-transform:uppercase;color:#9b2f22;margin-bottom:6px}
+.ev{display:grid;grid-template-columns:86px 1fr;gap:2px 12px;font:13px/1.42 Georgia,serif;color:#2b2219;margin-bottom:3px}
+.ev b{font-weight:600;color:#7d2418;font-size:12.5px}
+.body{margin-top:20px}.chap+.tt{}.ab{margin:0 0 16px;break-inside:avoid}.ab h3{font:italic 600 21px Georgia,serif;margin:0 0 4px;color:#231b13}.kv{display:grid;grid-template-columns:96px 1fr;gap:1px 12px;font:13px/1.45 Georgia,serif}.kv i{font-style:normal;color:#7d2418;font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}.zl{margin:6px 0 0 0;padding:0;list-style:none;font:italic 13px/1.5 Georgia,serif;color:#3b3127}.zl li{padding-left:16px;position:relative;margin-bottom:2px}.zl li:before{content:'❦';position:absolute;left:0;color:#9b2f22;font-style:normal;font-size:11px}.st{border-left:3px solid #9b2f22;padding:2px 0 2px 14px;margin:0 0 16px;break-inside:avoid}.st h4{font:italic 600 18px Georgia,serif;margin:0 0 3px}.st p{font:14px/1.55 Georgia,serif;margin:0}.toc div{display:flex;font:16px/2.1 Georgia,serif;border-bottom:1px dotted #b9a684}.toc span:first-child{flex:1}.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.nums div{border:1px solid #b9a684;padding:12px 8px;text-align:center}.nums b{display:block;font:600 30px Georgia,serif;color:#7d2418}.nums span{font:italic 12px Georgia,serif;color:#4a3d2c}.oki{margin:0 0 13px;padding-left:12px;border-left:2px solid #c9b48e}.okw{font:600 12.5px/1.35 Georgia;color:#7d2418;margin-bottom:2px}.okw i{font-weight:400;color:#9b2f22}.oky{font-weight:400;color:#6b5a44}.okt{font:13.5px/1.5 Georgia;color:#2b2219;margin-bottom:2px}.oka{margin:0 0 4px}.oka.okl{margin-bottom:16px;padding-bottom:10px;border-bottom:1px dotted #b9a684}.oka h4{font:italic 600 18px Georgia;margin:2px 0 5px;color:#231b13}.okp{display:grid;grid-template-columns:16px 1fr;font:13px/1.5 Georgia;color:#2b2219}.okb{color:#9b2f22;font-size:11px;padding-top:2px}.sep{border:0;border-top:1px dotted #b9a684;margin:12px 0}
+@media print{@page{size:A4;margin:0}header{display:none}body{background:none}#book{padding:0;gap:0;display:block}.pw{width:794px!important;height:1123px!important;page-break-after:always;break-after:page}.page{transform:none!important;box-shadow:none}}
+.mini{float:right;margin:0 0 6px 12px;width:192px}.mcap{font:italic 8.5px/1.3 Georgia;color:#6b5a44;margin-top:2px}.hs::after{content:'';display:block;clear:both}
+.rs{font:11.5px/1.45 Georgia;margin:2px 0 6px;color:#3b3024}.rs b{font-weight:600;color:#7d2418}.rr{color:#9b2f22;font-style:italic}
+</style></head><body>
+<header><h1>Kniha rodu – listy A4</h1>
+<div class="bar"><div class="srch"><input id="q" placeholder="Osoba, ke které se listy vztahují…" autocomplete="off"><div id="res"></div></div>
+<select id="sel"><option value="book">celá kniha</option><option value="all">jen čtyři listy</option><option value="eta">jak žili předkové</option><option value="fan">vějíř a pátrání</option><option value="okr">zajímavosti po okruzích</option><option value="zap">staré zápisy</option><option value="pok">pokračovatelé rodu</option><option value="map">mapa výskytu</option><option value="tl">časová osa</option><option value="cal">kalendář</option><option value="dom">historie domů</option></select>
+<button onclick="print()">Tisk / PDF</button></div><div id="who"></div></header>
+<div id="book"></div>
+<script>
+const OKR=/*OKR*/{},OKS=/*OKS*/{};const P=/*P*/[],MAP=/*MAP*/[],H=/*H*/[],Z=/*Z*/{},X=/*X*/{},CUR=/*CUR*/{};const M={};P.forEach(p=>M[p.id]=p);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const short=n=>n.split(', roz.')[0];
+const maiden=n=>n.includes(', roz. ')?n.split(' ')[0]+' '+n.split(', roz. ')[1]:n;
+let root=new URLSearchParams(location.hash.slice(1)).get('o')||(P.find(p=>p.root)||P[0]).id;if(!M[root])root=(P.find(p=>p.root)||P[0]).id;
+const ORN='<svg class="orn" viewBox="0 0 240 16"><path d="M0 8H92 M148 8H240" stroke="#3b3127" stroke-width="1.2"/><path d="M92 8c6-6 12-6 16 0s10 6 12 0c2 6 8 6 12 0s10-6 16 0" fill="none" stroke="#3b3127" stroke-width="1.2"/><path d="M120 2l6 6-6 6-6-6z" fill="none" stroke="#3b3127" stroke-width="1.2"/><circle cx="120" cy="8" r="1.6" fill="#3b3127"/></svg>';
+function ancestors(id){const g={};const q=[[id,0]];while(q.length){const [x,n]=q.shift();if(!M[x]||(x in g&&g[x]<=n))continue;g[x]=n;[M[x].f,M[x].m].forEach(p=>p&&q.push([p,n+1]))}return g}
+let G,pages,surname;
+function page(chap,title,intro,body){pages.push({chap,title,intro,body})}
+function head(p){return `<div class="rh">Kniha rodu · ${esc(maiden(M[root].n))}</div>${p.chap?`<div class="chap">${p.chap}</div><div class="tt">${p.title}</div>${ORN}`:''}${p.intro?`<p class="intro">${p.intro}</p>`:''}`}
+/* ---------- MAPA ---------- */
+const TOWNS=/*TOWNS*/[['Praha',50.0755,14.4378],['Brno',49.1951,16.6068],['Plzeň',49.7384,13.3736],['České Budějovice',48.9745,14.4743],['Hradec Králové',50.2092,15.8328],['Jihlava',49.3961,15.5912],['Olomouc',49.5938,17.2509],['Ostrava',49.8209,18.2625]];
+function geoV(){const xy={};MAP.forEach(m=>xy[m.v]=[m.la,m.lo]);return xy}
+function tw(t,f){const c=tw.c||(tw.c=document.createElement('canvas').getContext('2d'));c.font=f;return c.measureText(t).width}
+/* L:[{v,la,lo,n,num}] -> {svg,unl,out} ; opts.num => number inside circle */
+function drawMap(L,FW,FH,opts){opts=opts||{};
+ const med=a=>{a=a.slice().sort((x,y)=>x-y);return a[a.length>>1]};const mla=med(L.map(v=>v.la)),mlo=med(L.map(v=>v.lo));
+ const km=(a,b,c,d)=>Math.hypot((a-c)*111,(b-d)*111*Math.cos(a*Math.PI/180));
+ const out=L.filter(v=>km(v.la,v.lo,mla,mlo)>70);L=L.filter(v=>km(v.la,v.lo,mla,mlo)<=70);
+ let la0=Math.min(...L.map(v=>v.la)),la1=Math.max(...L.map(v=>v.la)),lo0=Math.min(...L.map(v=>v.lo)),lo1=Math.max(...L.map(v=>v.lo));
+ const cl=Math.cos((la0+la1)/2*Math.PI/180);let w=(lo1-lo0)*cl,h=la1-la0;const minS=0.12;if(w<minS){lo0-=(minS-w)/2/cl;lo1+=(minS-w)/2/cl;w=minS}if(h<minS){la0-=(minS-h)/2;la1+=(minS-h)/2;h=minS}
+ const pad=0.16;lo0-=w*pad/cl;lo1+=w*pad/cl;la0-=h*pad;la1+=h*pad;w*=1+2*pad;h*=1+2*pad;
+ const sc=Math.min(FW/w,FH/h);const W=w*sc,Hh=h*sc;const ox=(FW-W)/2,oy=(FH-Hh)/2;
+ const X=lo=>ox+(lo-lo0)*cl*sc,Y=la=>oy+(la1-la)*sc;
+ let s=`<rect x="1" y="1" width="${FW-2}" height="${FH-2}" fill="#f1e5c9" stroke="#4a3d2c" stroke-width="1.5"/><rect x="6" y="6" width="${FW-12}" height="${FH-12}" fill="none" stroke="#4a3d2c" stroke-width=".7"/>`;
+ const span=Math.max(la1-la0,(lo1-lo0)*cl);const st=span>1.2?0.5:span>0.5?0.2:span>0.25?0.1:0.05;
+ for(let a=Math.ceil(lo0/st)*st;a<lo1;a+=st){const x=X(a);if(x<10||x>FW-10)continue;s+=`<line x1="${x}" y1="8" x2="${x}" y2="${FH-8}" stroke="#a8946f" stroke-width=".6" stroke-dasharray="2 3"/><text x="${x+3}" y="20" style="font:italic 8.5px Georgia" fill="#7a6a50">${a.toFixed(2).replace(/0$/,'')}° v. d.</text>`}
+ for(let a=Math.ceil(la0/st)*st;a<la1;a+=st){const y=Y(a);if(y<10||y>FH-10)continue;s+=`<line x1="8" y1="${y}" x2="${FW-8}" y2="${y}" stroke="#a8946f" stroke-width=".6" stroke-dasharray="2 3"/><text x="12" y="${y-3}" style="font:italic 8.5px Georgia" fill="#7a6a50">${a.toFixed(2).replace(/0$/,'')}° s. š.</text>`}
+ const boxes=[];const hit=b=>boxes.some(o=>!(b[2]<o[0]||b[0]>o[2]||b[3]<o[1]||b[1]>o[3]));const inside=b=>b[0]>10&&b[2]<FW-10&&b[1]>24&&b[3]<FH-10;
+ L.sort((a,b)=>b.n-a.n);
+ const rr=n=>opts.num?7+2.2*Math.sqrt(n):4.5+2.6*Math.sqrt(n);
+ const pts=L.map(v=>{const x=X(v.lo),y=Y(v.la),r=rr(v.n);boxes.push([x-r,y-r,x+r,y+r]);return {v,x,y,r}});
+ const cs=FW<500?0.75:1;boxes.push([FW-120*cs,14,FW-14,120*cs]);boxes.push([FW-200,FH-58,FW-14,FH-12]);
+ let marks='',labs='';
+ TOWNS.forEach(([n,la,lo])=>{const x=X(lo),y=Y(la);if(x<20||x>FW-20||y<30||y>FH-20||L.some(v=>v.v==n))return;const f='italic 11px Georgia';const t=tw(n,f);const b=[x+7,y-8,x+9+t,y+4];if(hit([x-5,y-5,x+5,y+5])||hit(b)||!inside(b))return;boxes.push([x-5,y-5,x+5,y+5],b);marks+=`<rect x="${x-4}" y="${y-4}" width="8" height="8" fill="none" stroke="#4a3d2c" stroke-width="1.1"/>`;labs+=`<text x="${x+8}" y="${y+4}" style="font:${f}" fill="#4a3d2c">${esc(n)}</text>`});
+ pts.forEach(({v,x,y,r})=>{marks+=`<circle cx="${x}" cy="${y}" r="${r+2.2}" fill="none" stroke="#4a3d2c" stroke-width=".9"/><circle cx="${x}" cy="${y}" r="${r}" fill="#7d2418"/>`;if(opts.num)marks+=`<text x="${x}" y="${y+4}" text-anchor="middle" style="font:700 ${r>11?12:10.5}px Georgia" fill="#fff">${v.n}</text>`});
+ const unl=[];pts.forEach(({v,x,y,r})=>{const big=v.n>=4;const f=`${big?600:500} ${big?13:11.5}px Georgia`;const t=tw(v.v,f),hh=big?13:11.5;const g=r+4;
+  const cand=[[x+g,y+hh/2-2,'start'],[x-g,y+hh/2-2,'end'],[x-t/2,y-g-2,'middle'],[x-t/2,y+g+hh,'middle'],[x+g*.7,y-g*.7,'start'],[x-g*.7,y-g*.7,'end'],[x+g*.7,y+g*.7+hh-2,'start'],[x-g*.7,y+g*.7+hh-2,'end']];
+  for(const [lx,ly,an] of cand){const x0=an=='start'?lx:an=='end'?lx-t:lx,b=[x0-1,ly-hh+2,x0+t+1,ly+3];if(!hit(b)&&inside(b)){boxes.push(b);labs+=`<text x="${an=='middle'?lx+t/2:lx}" y="${ly}" text-anchor="${an}" style="font:${f}" fill="#231b13" paint-order="stroke" stroke="#f1e5c9" stroke-width="3">${esc(v.v)}</text>`;return}}unl.push(v.v)});
+ const cx=FW-67*cs,cy=67*cs,R=38*cs;s+=`<g stroke="#2b2219" fill="none"><circle cx="${cx}" cy="${cy}" r="${R}" stroke-width="1.3"/><circle cx="${cx}" cy="${cy}" r="${R-5}" stroke-width=".6"/></g><path d="M${cx} ${cy-R+8}L${cx+5} ${cy}L${cx} ${cy+R-8}L${cx-5} ${cy}Z M${cx-R+8} ${cy}L${cx} ${cy-5}L${cx+R-8} ${cy}L${cx} ${cy+5}Z" fill="#2b2219"/><text x="${cx}" y="${cy-R-3}" text-anchor="middle" style="font:600 11px Georgia" fill="#2b2219">S</text>`;
+ const kmpx=1/(sc/111);let sk=[1,2,5,10,20,50,100].find(k=>k/kmpx>60)||100;const sl=sk/kmpx;const sx=FW-30-sl,sy=FH-34;
+ s+=`<path d="M${sx} ${sy-5}V${sy+5}M${sx} ${sy}H${sx+sl}M${sx+sl} ${sy-5}V${sy+5}M${sx+sl/2} ${sy-3}V${sy+3}" stroke="#2b2219" stroke-width="1.3"/><text x="${sx+sl/2}" y="${sy+17}" text-anchor="middle" style="font:italic 10px Georgia" fill="#2b2219">${sk} km</text>`;
+ return {svg:`<svg width="${FW}" height="${FH}" viewBox="0 0 ${FW} ${FH}">${s}${marks}${labs}</svg>`,unl,out:out.map(v=>v.v),L}}
+function legBox(items){return `<div style="display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:center;font:italic 11.5px Georgia;color:#3b3127;margin-top:8px;padding:6px 10px;border:1px solid #c9b48e">${items.join('')}</div>`}
+const legC=(r,t,num)=>`<span style="display:inline-flex;align-items:center;gap:6px"><svg width="${2*r+8}" height="${2*r+8}"><circle cx="${r+4}" cy="${r+4}" r="${r+2}" fill="none" stroke="#4a3d2c" stroke-width=".9"/><circle cx="${r+4}" cy="${r+4}" r="${r}" fill="#7d2418"/>${num?`<text x="${r+4}" y="${r+8}" text-anchor="middle" style="font:700 10px Georgia" fill="#fff">${num}</text>`:''}</svg>${t}</span>`;
+const legS=t=>`<span style="display:inline-flex;align-items:center;gap:6px"><svg width="12" height="12"><rect x="2" y="2" width="8" height="8" fill="none" stroke="#4a3d2c" stroke-width="1.1"/></svg>${t}</span>`;
+function mapPage(){const A=new Set(Object.keys(G));const V={};const xy=geoV();
+ MAP.forEach(m=>{const ids=m.ids.filter(i=>A.has(i));if(ids.length)V[m.v]={v:m.v,la:m.la,lo:m.lo,ids:new Set(ids)}});
+ Object.keys(G).forEach(i=>{const p=M[i];[p.pb,p.pd].forEach(v=>{if(v&&xy[v]){(V[v]=V[v]||{v,la:xy[v][0],lo:xy[v][1],ids:new Set()}).ids.add(i)}})});
+ const L=Object.values(V).map(v=>({v:v.v,la:v.la,lo:v.lo,n:v.ids.size}));if(!L.length){page('Kapitola','Místa rodu','U předků této osoby zatím nemáme obce s polohou.','');return}
+ const r=drawMap(L,670,600);const top=r.L.slice(0,3).map(v=>v.v);
+ const intro=`${r.L.length} ${r.L.length==1?'obec':r.L.length<5?'obce':'obcí'}, se kterými jsou spojeni předkové osoby ${esc(maiden(M[root].n))}. ${top.length>1?'Nejvíce jich žilo v obcích '+top.slice(0,-1).join(', ')+' a '+top[top.length-1]+'.':''}`;
+ page('Kapitola','Místa rodu',intro,r.svg+legBox([legC(4.5+2.6,'1 předek'),legC(4.5+2.6*Math.sqrt(5),'5 předků'),legC(4.5+2.6*Math.sqrt(15),'15 předků'),legS('město pro orientaci'),'<span>S = sever · měřítko vpravo dole</span>'])+`<div class="cap">Velikost značky odpovídá počtu předků spojených s obcí (narození, život, sňatek, úmrtí).${r.unl.length?'<br>Pro nedostatek místa bez popisku: '+r.unl.map(esc).join(', ')+'.':''}${r.out.length?'<br>Mimo mapu: '+r.out.map(esc).join(', ')+'.':''}</div>`)}
+/* ---------- ČASOVÁ OSA ---------- */
+const WE=[[1781,'zrušení nevolnictví'],[1848,'zrušení roboty'],[1866,'prusko-rakouská válka'],[1914,'první světová válka',1918],[1939,'druhá světová válka',1945],[1968,'srpen 1968'],[1989,'listopad 1989']];
+const GN=['I. generace','II. generace','III. generace','IV. generace','V. generace'];
+const COL=['#e7cf8e','#c9d6a3','#e9b9a0','#bcc8c9','#d9c3dd','#c4d3e6','#e3d2a8','#cfc0a4'];
+function lineLegend(cols,op){const A=ahn();const gp=[4,5,6,7].map(n=>A.find(a=>a.n==n));return gp.map((a,i)=>a?`<span style="display:inline-flex;align-items:center;gap:6px"><span style="display:inline-block;width:22px;height:10px;background:${cols[i]};opacity:${op||1};border:1px solid #6b5a40;border-radius:2px"></span>linie ${esc(maiden(M[a.id].n).split(' ').slice(-1)[0])}</span>`:'').filter(Boolean)}
+function tlPage(){const rows=[];
+ const order=[];(function w(id,n,g){if(g>4||!M[id])return;if(g>0)order.push({id,g,n,line:g==1?(n==2?0:2):(n>>(g-2))-4});w(M[id].f,2*n,g+1);w(M[id].m,2*n+1,g+1)})(root,1,0);order.sort((a,b)=>a.n-b.n);
+ const R=order.filter(r=>M[r.id]);if(!R.length){page('Kapitola','Rod v čase','Pro tuto osobu nemáme předky s daty.','');return}
+ const now=2026;let y0=Math.min(...R.map(r=>M[r.id].by||9999)),y1=Math.max(...R.map(r=>M[r.id].dy||(M[r.id].l?now:M[r.id].by||0)));y0=Math.floor((y0-5)/20)*20;y1=Math.min(now,Math.ceil((y1+5)/20)*20);
+ const FW=670,LW=170,top=118,rh=Math.min(22,Math.floor((780-top-(4*18))/R.length));const X=y=>LW+10+(y-y0)/(y1-y0)*(FW-LW-30);
+ let yy=top,s='',lastg=0;
+ const gridTop=top-8;let rowsSvg='';
+ R.forEach(r=>{const p=M[r.id];if(r.g!=lastg){rowsSvg+=`<text x="0" y="${yy+11}" style="font:600 9.5px Georgia;letter-spacing:.22em" fill="#9b2f22">${GN[r.g].toUpperCase()}</text>`;yy+=17;lastg=r.g}
+  const ny=yy+rh*0.68;rowsSvg+=`<text x="${LW}" y="${ny}" text-anchor="end" style="font:12px Georgia" fill="#2b2219">${esc(maiden(p.n))}</text>`;
+  const c=COL[(r.line||0)%COL.length];
+  if(p.by){const e=p.dy||(p.l?now:null);const xb=X(p.by),xe=X(e||Math.min(now,p.by+40));const bh=rh*0.6,by_=yy+(rh-bh)/2;
+   rowsSvg+=`<rect x="${xb}" y="${by_}" width="${Math.max(3,xe-xb)}" height="${bh}" rx="3" fill="${c}" fill-opacity="${e?1:.35}" stroke="#6b5a40" stroke-width=".8"${e?'':' stroke-dasharray="3 2"'}/>`;
+   (p.mar||[]).forEach(m=>{if(m>=p.by&&(!e||m<=e))rowsSvg+=`<circle cx="${X(m)}" cy="${by_+bh/2}" r="3" fill="#8c2418"/>`});
+   if(e&&p.dy)rowsSvg+=`<text x="${xe+4}" y="${ny}" style="font:italic 9.5px Georgia" fill="#4a3d2c">${p.dy-p.by}</text>`;else if(!e)rowsSvg+=`<text x="${xe+4}" y="${ny}" style="font:italic 9.5px Georgia" fill="#4a3d2c">?</text>`}
+  yy+=rh});
+ const bot=yy+4;
+ for(let y=y0;y<=y1;y+=20){const x=X(y);s+=`<line x1="${x}" y1="${gridTop}" x2="${x}" y2="${bot}" stroke="#7a6a50" stroke-width=".5"/><text x="${x}" y="${bot+16}" text-anchor="middle" style="font:11px Georgia" fill="#2b2219">${y}</text>`}
+ WE.forEach(([y,t,y2])=>{if(y<y0||y>y1)return;const x=X(y);if(y2)s+=`<rect x="${x}" y="${gridTop}" width="${X(y2)-x}" height="${bot-gridTop}" fill="#c98f80" opacity=".18"/>`;s+=`<line x1="${x}" y1="${gridTop}" x2="${x}" y2="${bot}" stroke="#9b2f22" stroke-width=".9" stroke-dasharray="4 3"/><text transform="translate(${x+3},${gridTop-4}) rotate(-62)" style="font:italic 10.5px Georgia" fill="#9b2f22">${t}</text>`});
+ page('Kapitola','Rod v čase','Každý pruh je jeden život. Červená tečka značí rok sňatku, číslo za pruhem věk dožití. Čárkovaný pruh znamená, že rok úmrtí neznáme.',`<svg width="${FW}" height="${bot+30}" viewBox="0 0 ${FW} ${bot+30}">${s}${rowsSvg}</svg>`+legBox(lineLegend(COL.slice(0,4)).concat(['<span style="display:inline-flex;align-items:center;gap:5px"><svg width="10" height="10"><circle cx="5" cy="5" r="3.5" fill="#8c2418"/></svg>rok sňatku</span>','<span style="display:inline-flex;align-items:center;gap:5px"><svg width="24" height="10"><rect x="1" y="1" width="22" height="8" rx="2" fill="#ddd" fill-opacity=".4" stroke="#6b5a40" stroke-dasharray="3 2"/></svg>rok úmrtí neznáme</span>','<span style="display:inline-flex;align-items:center;gap:5px"><svg width="14" height="14"><line x1="7" y1="0" x2="7" y2="14" stroke="#9b2f22" stroke-dasharray="3 2"/></svg>dějinná událost</span>','<span>číslo za pruhem = věk</span>'])))}
+/* ---------- KALENDÁŘ ---------- */
+const MES=['Leden','Únor','Březen','Duben','Květen','Červen','Červenec','Srpen','Září','Říjen','Listopad','Prosinec'];
+function calPage(){const E=[];Object.entries(G).forEach(([id,g])=>{const p=M[id];if(p.l)return;
+  if(p.b)E.push({mo:p.b[1],d:p.b[2],y:p.b[0],k:'*',id,g});else if(p.bp)E.push({mo:p.bp[1],d:p.bp[2],y:p.bp[0],k:'≈',id,g});
+  if(p.d)E.push({mo:p.d[1],d:p.d[2],y:p.d[0],k:'†',id,g})});
+ const leg=legBox(['<span><b style="color:#7d2418">*</b> narození</span>','<span><b style="color:#7d2418">≈</b> křest (datum narození neznáme)</span>','<span><b style="color:#7d2418">†</b> úmrtí</span>','<span>číslo vpravo = rok události</span>']);
+ const blocks=[leg+'<div class="cap" style="margin:4px 0 14px">Jsou uvedeni předkové, u kterých známe přesné datum události (den a měsíc). Žijící osoby v kalendáři nejsou.</div>'];
+ for(let m=1;m<=12;m++){const L=E.filter(e=>e.mo==m).sort((a,b)=>a.d-b.d||a.y-b.y);
+  blocks.push(`<div style="margin-bottom:12px;break-inside:avoid"><div style="font:italic 600 19px Georgia;color:#7d2418;border-bottom:1.2px solid #8c7a5c;padding-bottom:2px;margin-bottom:4px">${MES[m-1]} <span style="font:italic 12px Georgia;color:#7a6a50">· ${L.length} ${L.length==1?'událost':L.length<5?'události':'událostí'}</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:0 20px">`+
+   (L.length?L.map(e=>`<div style="display:grid;grid-template-columns:24px 14px 1fr 34px;font:12px/1.5 Georgia;color:#2b2219"><span style="text-align:right;color:#7d2418;font-weight:600">${e.d}.</span><span style="text-align:center;color:#7d2418">${e.k}</span><span>${esc(short(maiden(M[e.id].n)))}</span><span style="text-align:right;color:#7a6a50">${e.y}</span></div>`).join(''):'<div style="font:italic 12px Georgia;color:#9a8a70">žádná známá událost</div>')+'</div></div>')}
+ pages.push({flow:1,newpage:1,chap:'Kapitola',title:'Rok v rodu',intro:`Kalendář jednoho roku: v každém měsíci předkové osoby ${esc(maiden(M[root].n))}, kteří se v něm narodili, byli pokřtěni nebo zemřeli. Celkem ${E.length} událostí.`,blocks})}
+/* ---------- DOMY ---------- */
+let HS=[];
+function domPages(){const A=new Set(Object.keys(G));HS=H.filter(x=>x.ev.some(e=>(e[2]||[]).some(i=>A.has(i))));
+ HS.sort((a,b)=>a.v.localeCompare(b.v,'cs')||(parseInt(a.no)||0)-(parseInt(b.no)||0));HS.forEach((x,i)=>x._i=i+1);
+ if(!HS.length){page('Kapitola','Domy a statky','K předkům této osoby zatím nemáme historii domů.','');return}
+ const xy=geoV();const cnt={};HS.forEach(x=>cnt[x.v]=(cnt[x.v]||0)+1);
+ const L=Object.keys(cnt).filter(v=>xy[v]).map(v=>({v,la:xy[v][0],lo:xy[v][1],n:cnt[v]}));
+ const r=drawMap(L,400,560,{num:true});
+ const byv={};HS.forEach(x=>(byv[x.v]=byv[x.v]||[]).push(x));
+ const list=Object.keys(byv).map(v=>`<div style="margin-bottom:6px;break-inside:avoid"><div style="font:600 12px Georgia;color:#7d2418">${esc(v)} <span style="font:italic 11px Georgia;color:#7a6a50">(${byv[v].length})</span></div>`+byv[v].map(x=>`<div style="display:grid;grid-template-columns:22px 1fr;font:11px/1.35 Georgia"><span style="color:#7a6a50;text-align:right;padding-right:4px">${x._i}.</span><span>${x.no?'č. '+esc(x.no)+' · ':''}${esc(x.t||'')}</span></div>`).join('')+'</div>');
+ pages.push({domstart:1,chap:'Kapitola',title:'Domy a statky',intro:`Evidence ${HS.length} domů a gruntů, ve kterých předkové žili, podle pozemkových knih, matrik a sčítání. Číslo v kroužku udává, kolik domů v obci evidujeme; číslo v seznamu odkazuje na popis domu dále v kapitole. U domů, jejichž polohu známe, je malá mapka obce (dnešní stav, podklad © přispěvatelé OpenStreetMap).`,map:r.svg+legBox([legC(9.2,'počet domů v obci',3),legS('město pro orientaci')])+(r.out.length?`<div class="cap">Mimo mapu: ${r.out.map(esc).join(', ')}.</div>`:''),list});
+ HS.forEach(x=>pages.push({house:x}))}
+
+const MINI=/*MINI*/{};
+function miniMap(v,no){const m=MINI[v];if(!m||!m.d||!m.d[no])return '';const [hx,hy]=m.d[no];const W=170,Hh=128;const x0=hx-W/2,y0=-hy-Hh/2;
+ const pl=s=>{const a=s.split(' ').map(Number);let x=a[0],y=a[1];const o=[[x,y]];for(let i=2;i<a.length;i+=2){x+=a[i];y+=a[i+1];o.push([x,y])}return o.map(([x,y])=>x+','+(-y)).join(' ')};
+ let g='';(m.w||[]).forEach(s=>g+=`<polygon points="${pl(s)}" fill="#b9d3e0"/>`);(m.wl||[]).forEach(s=>g+=`<polyline points="${pl(s)}" fill="none" stroke="#9cc0d4" stroke-width="2"/>`);
+ (m.r||[]).forEach(s=>g+=`<polyline points="${pl(s)}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`);(m.r||[]).forEach(s=>g+=`<polyline points="${pl(s)}" fill="none" stroke="#d8c79f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`);
+ (m.b||[]).forEach(s=>g+=`<polygon points="${pl(s)}" fill="#9a8a72"/>`);
+ Object.entries(m.d).forEach(([k,[x,y]])=>{if(k!=no)g+=`<circle cx="${x}" cy="${-y}" r="3.2" fill="#fff" stroke="#8c2a1c" stroke-width="1.3"/>`});
+ (m.nm||[]).forEach(([t,x,y])=>{if(x>x0+15&&x<x0+W-15&&-y>y0+8&&-y<y0+Hh-8)g+=`<text x="${x}" y="${-y}" font-size="7" font-style="italic" text-anchor="middle" font-family="Georgia" fill="#3d6f8c" stroke="#f3ecdc" stroke-width="2" paint-order="stroke">${esc(t)}</text>`});
+ g+=`<circle cx="${hx}" cy="${-hy}" r="9" fill="none" stroke="#8c2a1c" stroke-width="1.5"/><circle cx="${hx}" cy="${-hy}" r="4.2" fill="#8c2a1c"/>`;
+ const sb=`<g transform="translate(${x0+8},${y0+Hh-8})"><rect x="-3" y="-11" width="34" height="14" fill="#f7f1e3" opacity=".85"/><line x1="0" y1="0" x2="25" y2="0" stroke="#3b3024" stroke-width="1.5"/><text x="12.5" y="-3" font-size="7" text-anchor="middle" font-family="Georgia" fill="#3b3024">50 m</text></g><g transform="translate(${x0+W-10},${y0+12})"><path d="M0 -7 L4 4 L0 1 L-4 4Z" fill="#3b3024"/><text y="13" font-size="7" text-anchor="middle" font-family="Georgia" fill="#3b3024">S</text></g>`;
+ return `<div class="mini"><svg viewBox="${x0} ${y0} ${W} ${Hh}" width="190" height="143" style="display:block;background:#f3ecdc;border:1px solid #cdbd9c"><defs><clipPath id="c${v}${no}"><rect x="${x0}" y="${y0}" width="${W}" height="${Hh}"/></clipPath></defs><g clip-path="url(#c${v}${no})">${g}</g>${sb}</svg><div class="mcap">● dům č. ${esc(no)}${Object.keys(m.d).length>1?' · ○ další domy předků':''}</div></div>`}
+
+const ETA=/*ETA*/[];
+function etapyPages(){const yr=e=>{const m=String(e[0]).match(/(1[5-9]\d\d|20\d\d)/);return m?+m[1]:null};
+ ETA.forEach((E,ei)=>{
+  const anc=Object.keys(AG).filter(i=>AG[i]>0&&M[i]&&M[i].by&&M[i].by>=E.od-25&&M[i].by<E.do-10).sort((a,b)=>M[a].by-M[b].by);
+  const fam=[];H.forEach(x=>x.ev.forEach(e=>{const y=yr(e);if(y&&y>=E.od&&y<E.do&&(e[2]||[]).some(i=>i in AG))fam.push([y,x,e])}));fam.sort((a,b)=>a[0]-b[0]);
+  const secs=E.sec.map(([h,t])=>`<div style="break-inside:avoid;margin-bottom:9px"><div style="font:600 10px Georgia;letter-spacing:.2em;color:#9b2f22;text-transform:uppercase;margin-bottom:2px">${esc(h)}</div><div style="font:12px/1.5 Georgia;color:#2b231b">${esc(t)}</div></div>`).join('');
+  const nove=`<div style="font:600 10px Georgia;letter-spacing:.2em;color:#9b2f22;margin-bottom:4px">CO BYLO TEHDY NOVÉ</div>`+E.nove.map(t=>`<div style="font:11.5px/1.45 Georgia">• ${esc(t)}</div>`).join('');
+  const kid=`<div style="background:#efe4cc;border-left:3px solid #9b2f22;padding:8px 11px;font:italic 12px/1.5 Georgia;color:#3b3024"><b style="font-style:normal;font-weight:600;color:#7d2418">Kdybys žil tenkrát…</b> ${esc(E.kid.replace(/^Kdybys žil tenkrát,?\s*/,''))}</div>`;
+  const rel=i=>i&&(i in AG||(M[i]&&((M[i].f in AG)||(M[i].m in AG))));const zz=(E.z||[]).filter(z=>rel(z[2])).slice(0,3);
+  const rS=(g,sx)=>g<5?ancRel(g,sx):`${g-2}× pra${sx!='F'?'dědeček':'babička'}`;const NA=zz.length>2?8:10;const pl=anc.slice(0,NA).map(i=>{const p=M[i];return `<span style="white-space:nowrap">${esc(maiden(p.n))} (${p.by}${p.dy?'–'+p.dy:''})${p.pb?', '+esc(p.pb):''} – <i style="color:#9b2f22">${rS(AG[i],p.s)}</i></span>`}).join(' · ');
+  const fl=zz.length?zz.map(z=>`<div style="font:11.5px/1.45 Georgia;margin-top:3px"><b style="color:#7d2418">${esc(z[0])}</b> – ${esc(z[1])}</div>`).join(''):fam.slice(0,4).map(([y,x,e])=>`<div style="font:11.5px/1.45 Georgia;margin-top:3px"><b style="color:#7d2418">${esc(e[0])}, ${esc(x.v)}${x.no?' č. '+esc(x.no):''}:</b> ${esc(e[1])}</div>`).join('');
+  const famBox=(anc.length||fam.length)?`<div style="margin-top:12px;border:1px solid #cdbd9c;padding:9px 12px;background:#f7f0e0"><div style="font:600 10px Georgia;letter-spacing:.2em;color:#9b2f22;margin-bottom:4px">NAŠI PŘEDKOVÉ V TÉ DOBĚ</div>${pl?`<div style="font:11.5px/1.6 Georgia">${pl}${anc.length>NA?` a dalších ${anc.length-NA}`:''}</div>`:''}${fl}</div>`:'';
+  pages.push({chap:ei==0?'Kapitola · Jak žili naši předkové':'Jak žili naši předkové',tocT:ei==0?'Jak žili naši předkové':'',title:`${esc(E.t)} <span style="font-size:20px;color:#7a6a50">${E.od}–${E.do>2026?'dnes':E.do}</span>`,intro:esc(E.sub)+'. Obecný popis doby na jihu Čech; rámeček dole ukazuje, co víme přímo o našich předcích.',
+   body:`${E.svg?`<div style="margin:-4px 0 8px">${E.svg.replace('viewBox="0 0 640 170"','viewBox="0 38 640 132"').replace('<svg ','<svg style="display:block;width:100%;height:auto" ')}<div style="font:italic 10px Georgia;color:#7a6a50;text-align:right;margin-top:-2px">${esc(E.cap||'')}</div></div>`:''}<div style="columns:2;column-gap:22px">${secs}</div><div style="display:grid;grid-template-columns:1fr 1.25fr;gap:16px;margin-top:6px;align-items:start"><div>${nove}</div>${kid}</div>${famBox}`})})}
+
+/* ---------- UKÁZKA ZÁPISŮ ---------- */
+const ZAP=/*ZAP*/[];
+function zapisPage(){const L=ZAP.filter(z=>z.id in AG);if(!L.length)return;
+ const rS=(g,sx)=>g<5?ancRel(g,sx):`${g-2}× pra${sx!='F'?'dědeček':'babička'}`;
+ const blk=z=>{const p=M[z.id];return `<div style="margin-bottom:20px;break-inside:avoid"><div style="font:600 10px Georgia;letter-spacing:.2em;color:#9b2f22;text-transform:uppercase">${esc(z.h)}</div>
+ <div style="font:11px Georgia;color:#7a6a50;margin:2px 0 7px">${esc(z.src)}${p?` · ${esc(maiden(p.n))} – <i style="color:#9b2f22">${rS(AG[z.id],p.s)}</i>`:''}</div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div style="background:#efe4cc;border:1px solid #cdbd9c;padding:10px 13px;font:italic 14px/1.6 'Brush Script MT','Segoe Script',Georgia,cursive;color:#3a2a18"><div style="font:600 9px Georgia;letter-spacing:.18em;color:#7d2418;font-style:normal;margin-bottom:4px">PŮVODNÍ ZNĚNÍ (PŘEPIS)</div>${z.orig}</div>
+ <div style="padding:10px 0"><div style="font:600 9px Georgia;letter-spacing:.18em;color:#7d2418;margin-bottom:4px">DNEŠNÍ ČEŠTINOU</div><div style="font:12.5px/1.55 Georgia">${esc(z.dnes)}</div></div></div>
+ <div style="font:12px/1.55 Georgia;color:#2b231b;margin-top:7px">${esc(z.txt)}</div></div>`};
+ const key=`<div style="border-top:1px solid #cdbd9c;padding-top:9px;margin-top:4px"><div style="font:600 10px Georgia;letter-spacing:.2em;color:#9b2f22;margin-bottom:4px">JAK ČÍST STAROU ČEŠTINU</div><div style="font:11.5px/1.6 Georgia;columns:2;column-gap:20px">
+ <div><b>w</b> = v (Nowotný = Novotný)</div><div><b>j</b> = í (wlastnj = vlastní)</div><div><b>g</b> = j (Matieg = Matěj, Gečmen = ječmen)</div><div><b>au</b> = ou (Dorotau = Dorotou)</div><div><b>ss</b> = š (Pssenice = pšenice)</div><div><b>ie</b> = ě (Matieg, odwadietj)</div><div><b>†</b> = zemřelý, už nežijící</div><div><b>ß</b> = značka peněz, <b>x</b> = krejcar, <b>d</b> = denár</div></div>
+ <div style="font:11px/1.5 Georgia;color:#7a6a50;margin-top:6px">Takto se psalo až do počátku 19. století. Psací písmo bylo tzv. kurent, který se dnes už ve škole neučí. Originály jsou uložené ve státních archivech.</div></div>`;
+ pages.push({chap:'Kapitola · Jak vypadají staré zápisy',tocT:'Jak vypadají staré zápisy',title:'Jak vypadají staré zápisy',intro:'Všechno, co o nejstarších předcích víme, pochází z ručně psaných knih, které vedli faráři a úředníci vrchnosti. Takhle zní dva nejstarší zápisy o našem rodu.',body:L.map(blk).join('')+key})}
+
+
+/* ---------- VĚJÍŘ A PÁTRÁNÍ ---------- */
+function fanSVG(){const R=M[root];const par=p=>[M[p.f]||null,M[p.m]||null];
+ const depth=(p,g)=>{if(g>14)return g;const [f,m]=par(p);return Math.max(g,f?depth(f,g+1):g,m?depth(m,g+1):g)};const GG=depth(R,0);
+ const R0=58,RW=[0,44,44,46,50,56,62,68,72,74,76,78,80,80,80];const RR=[R0];for(let g=1;g<=GG;g++)RR.push(RR[g-1]+RW[g]);
+ const memo={};const LV=(p,g)=>{const k=p.id+'|'+g;if(memo[k]!=null)return memo[k];const [f,m]=par(p);let v=(g>=GG||(!f&&!m))?1:(f?LV(f,g+1):0)+(m?LV(m,g+1):0);return memo[k]=Math.max(v,1)};
+ const pt=(r,a)=>[r*Math.sin(a),-r*Math.cos(a)];
+ const arc=(r1,r2,a1,a2)=>{const [x1,y1]=pt(r1,a1),[x2,y2]=pt(r2,a1),[x3,y3]=pt(r2,a2),[x4,y4]=pt(r1,a2);const L=a2-a1>Math.PI?1:0;return `M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}A${r2} ${r2} 0 ${L} 1 ${x3.toFixed(1)} ${y3.toFixed(1)}L${x4.toFixed(1)} ${y4.toFixed(1)}A${r1} ${r1} 0 ${L} 0 ${x1.toFixed(1)} ${y1.toFixed(1)}Z`};
+ const PAL=[[32,48],[78,30],[14,45],[200,18]];let segs='',labs='';const lab=[];
+ (function walk(p,g,a1,a2,br){if(!p)return;if(g>0){const [h,s]=g==1?[38,30]:PAL[br];const l=Math.min(91,60+g*2.7);segs+=`<path d="${arc(RR[g-1],RR[g],a1,a2)}" fill="hsl(${h} ${s}% ${l}%)" stroke="#5a3e22" stroke-width="${p.st=='p'?0.5:0.7}"${p.st=='p'?' stroke-dasharray="3 2"':''}/>`;lab.push([p,g,a1,a2])}
+  if(g>=GG)return;const [f,m]=par(p);const lf=f?LV(f,g+1):0,lm=m?LV(m,g+1):0;const mid=a1+(a2-a1)*(lf/((lf+lm)||1));
+  walk(f,g+1,a1,mid,g==0?0:g==1?br*2:br);walk(m,g+1,mid,a2,g==0?1:g==1?br*2+1:br)})(R,0,0,2*Math.PI,0);
+ const abbr=n=>{const w=n.split(' ');return w.length>1?w.slice(0,-1).map(x=>x[0]+'.').join(' ')+' '+w[w.length-1]:n};
+ const sur=n=>n.split(' ').slice(-1)[0];
+ lab.forEach(([p,g,a1,a2])=>{const n=maiden(p.n).replace(/\s*\(\?\)/g,'');const mid=(a1+a2)/2,rm=(RR[g-1]+RR[g])/2,span=(a2-a1)*rm,dw=RR[g]-RR[g-1];const deg=mid*180/Math.PI;
+  const yr=p.by?(p.l?'*'+p.by:p.by+(p.dy?'–'+p.dy:'')):(p.dy?'†'+p.dy:'');const [x,y]=pt(rm,mid);
+  if(span>dw*1.15){let rot=deg;if(deg>90&&deg<270)rot+=180;const fs=g<=2?15:g<=4?12.5:11;let WT=n,WF=Math.min(fs,(span-6)/(n.length*0.53));if(WF<8.5){WT=abbr(n);WF=Math.min(fs,(span-6)/(WT.length*0.53))}if(WF<6.5){WT=sur(n);WF=Math.min(fs,(span-4)/(WT.length*0.53))}
+   labs+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})"><text text-anchor="middle" font-size="${WF.toFixed(1)}" font-weight="600" y="-2">${esc(WT)}</text><text text-anchor="middle" font-size="${(Math.min(fs,WF+2)-2).toFixed(1)}" y="${Math.min(fs,WF+2)}" fill="#5a4630">${esc(yr)}</text></g>`}
+  else{let rot=deg-90;if(deg>180)rot+=180;const fit=t=>(dw-6)/(t.length*0.53);const fmax=Math.max(4.5,Math.min(11.5,span*0.8));
+   let NT=n,fs=Math.min(fmax,fit(n));if(fs<7.5){const a=abbr(n);const fa=Math.min(fmax,fit(a));if(fa>fs){NT=a;fs=fa}}if(fs<5.5){const s=sur(n);const fa=Math.min(fmax,fit(s));if(fa>fs){NT=s;fs=fa}}
+   const two=span>=fs*2.2&&yr;labs+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})"><text text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="600" y="${two?-0.6:(fs*0.35).toFixed(1)}">${esc(NT)}</text>${two?`<text text-anchor="middle" font-size="${(fs*0.85).toFixed(1)}" y="${(fs*0.95).toFixed(1)}" fill="#5a4630">${esc(yr)}</text>`:''}</g>`}});
+ const ext=RR[GG]+4;const nm=maiden(R.n);
+ const centre=`<circle r="${R0}" fill="#3a2614"/><text text-anchor="middle" font-size="15" font-weight="600" fill="#f3e6c4" y="-6">${esc(nm.split(' ')[0])}</text><text text-anchor="middle" font-size="15" font-weight="600" fill="#f3e6c4" y="12">${esc(nm.split(' ').slice(1).join(' '))}</text><text text-anchor="middle" font-size="12" fill="#d8c49a" y="29">${R.by?(R.l?'*'+R.by:R.by+(R.dy?'–'+R.dy:'')):''}</text>`;
+ return {svg:`<svg viewBox="${-ext} ${-ext} ${2*ext} ${2*ext}" style="display:block;width:100%;height:auto;font-family:Georgia,serif;fill:#2b1d10">${segs}${centre}${labs}</svg>`,GG,PAL}}
+function fanStats(){const A=ahn().filter(a=>a.g>0);const uniq={};A.forEach(a=>{if(!(a.id in uniq)||a.g<uniq[a.id])uniq[a.id]=a.g});
+ const ids=Object.keys(uniq);const byg={};A.forEach(a=>byg[a.g]=(byg[a.g]||0)+1);const ug={};ids.forEach(i=>ug[uniq[i]]=(ug[uniq[i]]||0)+1);
+ const st={d:0,p:0,f:0};ids.forEach(i=>st[M[i].st]=(st[M[i].st]||0)+1);const GG=Math.max(...A.map(a=>a.g));
+ const old=ids.map(i=>M[i]).filter(p=>p.by).sort((a,b)=>a.by-b.by)[0];const sn=new Set(ids.map(i=>maiden(M[i].n).split(' ').slice(-1)[0].replace(/[()?]/g,'')));
+ const vs=new Set();ids.forEach(i=>{M[i].pb&&vs.add(M[i].pb);M[i].pd&&vs.add(M[i].pd)});const dup=A.length-ids.length;
+ const pos=[...Array(GG+1).keys()].slice(1).reduce((s,g)=>s+(1<<g),0);
+ return {A,ids,byg,ug,st,GG,old,sn,vs,dup,pos}}
+const RSTAT={};
+function researchPage(){const S=fanStats();const R=M[root];
+ const rows=Object.keys(S.byg).sort((a,b)=>a-b).map(g=>{const pos=1<<g;const n=S.byg[g];const pc=Math.round(100*n/pos);return `<tr><td>${ROM[+g]}</td><td>${GW[g]||''}</td><td style="text-align:right">${n}</td><td style="text-align:right">${pos.toLocaleString('cs')}</td><td><div style="height:9px;background:#e6d8bb;border:1px solid #c9b48e"><div style="height:100%;width:${Math.max(1,pc)}%;background:#9b2f22"></div></div></td><td style="text-align:right">${pc} %</td></tr>`}).join('');
+ const h=`<div style="columns:2;column-gap:24px;font:12.5px/1.55 Georgia;color:#2b2219">
+<p style="margin:0 0 8px"><b style="color:#7d2418">Jak pátrání probíhá.</b> Začíná se od živých: od vzpomínek, rodných a oddacích listů, parte a starých rodokmenů v rodině. Od nich se postupuje do farních matrik. V zápisu o svatbě jsou jména rodičů ženicha i nevěsty, v zápisu o křtu dům, kde se dítě narodilo. Každý takový zápis otevře další generaci a hledání se opakuje, dokud matriky stačí.</p>
+<p style="margin:0 0 8px">Zápisy se čtou z digitalizovaných knih státních oblastních archivů, stránku po stránce. Starší knihy nemají rejstřík a psané jsou česky, německy i latinsky, kurentem. Kde chybí jistota, je osoba vedena jako <i>pravděpodobná</i> a ve vějíři má čárkovaný okraj.</p>
+<p style="margin:0 0 8px">Každý nález kontroluje automatická kontrola (věk rodičů, data, smyčky v rodokmenu) a denně ho znovu nezávisle přečte kontrolní čtenář, který nezná náš závěr. Teprve shoda znamená potvrzení.</p>
+<p style="margin:0 0 4px"><b style="color:#7d2418">Prameny.</b></p>
+<div style="margin:0 0 3px">❦ farní matriky narozených, oddaných a zemřelých (od roku 1680)</div>
+<div style="margin:0 0 3px">❦ pozemkové a gruntovní knihy panství (od roku 1715)</div>
+<div style="margin:0 0 3px">❦ sčítání lidu 1869–1921</div>
+<div style="margin:0 0 3px">❦ mapy stabilního katastru (1827)</div>
+<div style="margin:0 0 3px">❦ rodinné doklady: rodné, oddací a výuční listy, parte</div>
+<div style="margin:0 0 3px">❦ staré rodokmeny a poznámky v rodině</div>
+<div style="margin:0 0 3px">❦ obecní kroniky, databáze legionářů, Arolsen Archives</div>
+<div style="margin:0 0 8px">❦ vyprávění žijících členů rodiny</div>
+</div>
+<h3 style="font:italic 600 18px Georgia;margin:14px 0 6px">Vějíř v číslech</h3>
+<div class="nums" style="grid-template-columns:repeat(4,1fr)"><div><b>${S.ids.length}</b><span>různých předků</span></div><div><b>${S.GG}</b><span>generací předků</span></div><div><b>${S.old?S.old.by:'–'}</b><span>narozen${S.old&&S.old.s=='F'?'a':''} nejstarší předek</span></div><div><b>${S.sn.size}</b><span>příjmení předků</span></div>
+<div><b>${S.st.d||0}</b><span>doloženo matrikou</span></div><div><b>${S.st.p||0}</b><span>pravděpodobných</span></div><div><b>${S.st.f||0}</b><span>z rodinných údajů</span></div><div><b>${S.vs.size}</b><span>obcí narození a úmrtí</span></div></div>
+<table style="width:100%;border-collapse:collapse;font:12px/1.7 Georgia;margin-top:12px"><tr style="font:600 9.5px Georgia;letter-spacing:.15em;color:#9b2f22;text-align:left"><td>GEN.</td><td></td><td style="text-align:right">ZNÁMO</td><td style="text-align:right">MOŽNÝCH</td><td style="width:34%"></td><td></td></tr>${rows}</table>
+${RSTAT[root]?`<p style="font:12px/1.5 Georgia;margin:10px 0 0">${RSTAT[root]}</p>`:''}${S.dup?`<p style="font:italic 11.5px/1.5 Georgia;color:#4a3d2c;margin-top:8px">Ve vějíři je ${S.A.length} políček, ale jen ${S.ids.length} různých lidí: ${S.dup} políček připadá na předky, kteří se v rodokmenu objevují dvakrát, protože se jejich potomci mezi sebou vzali (viz Spojení rodů).</p>`:''}`;
+ pages.push({chap:'Úvod',tocT:'Jak pátráme po předcích',title:'Jak pátráme po předcích',intro:`Vějíř na další straně ukazuje všechny dosud známé předky osoby ${esc(maiden(R.n))}. Takhle vznikal.`,body:h})}
+function fanPage(){const F=fanSVG();const R=M[root];const leg=legBox(lineLegend(F.PAL.map(([h,s])=>`hsl(${h} ${s}% 70%)`)).concat([`<span style="display:inline-flex;align-items:center;gap:6px"><span style="display:inline-block;width:22px;height:10px;border:1px dashed #5a3e22"></span>pravděpodobný předek</span>`]));
+ pages.push({raw:`<div style="text-align:center;margin-top:-10px"><div style="font:600 11px Georgia;letter-spacing:.4em;color:#9b2f22">VĚJÍŘ PŘEDKŮ</div><div style="font:italic 600 30px Georgia;color:#231b13;margin:2px 0 0">${esc(maiden(R.n))}</div></div><div style="margin:10px -58px 0">${F.svg}</div>${leg}<div style="text-align:center;font:italic 11px Georgia;color:#5a4a36;margin-top:6px">Uprostřed hlavní osoba, každý další kruh je o generaci starší. Otec vlevo, matka vpravo; šířka políčka odpovídá tomu, kolik předků za ním známe.</div>`,tocT:'Vějíř předků'})}
+/* ---------- ZAJÍMAVOSTI PO OKRUZÍCH ---------- */
+const OKN={valky:['Rod ve válkách','Vojáci, legionáři a oběti válek. Kdo z rodu sloužil na vojně, u kterého pluku a jak se mu vedlo.'],
+ spojeni:['Spojení rodů','Rodové linie se v malém kraji často sbíhaly. Manželé bývali vzdálení příbuzní a statky se spojovaly dvojími svatbami.'],
+ majetek:['Majetek a grunty','Statky, chalupy, jejich ceny, dluhy, věna, výměnky a dobytek ve chlévě.'],
+ domy:['Domy a stěhování','Čísla domů, stavby nových stavení, přečíslování a stěhování mezi vesnicemi.'],
+ remesla:['Řemesla a povolání','Čím se předkové živili kromě polí: zedníci, kováři, šenkýři, pastýři a další.'],
+ urady:['Úřady a postavení','Rychtáři, konšelé a starostové, kteří vedli obec.'],
+ vzdelani:['Vzdělání a gramotnost','Kdo uměl číst a psát, kdo se podepisoval křížky a kdo se čemu vyučil.'],
+ rodina:['Rodina a děti','Svatby, počty dětí, dvojčata, druhá manželství a vdovy, které musely vést statek samy.'],
+ jmena:['Jména a příjmení','Jména po gruntech, dvojí příjmení, jména po zemřelých sourozencích a překlepy farářů.'],
+ svet:['Za prací do světa','Předkové a příbuzní, kteří odešli za prací do ciziny nebo z ní přišli.'],
+ umrti:['Úmrtí a dlouhověkost','Na co předkové umírali, kdo se dožil vysokého věku a jak krutá byla dětská úmrtnost.'],
+ osudy:['Neobvyklé osudy','Věznění, děti bez zapsaného otce a jiné příběhy, které se z běžného života vymykají.'],
+ rekordy:['Rekordy rodu','Nejstarší, nejdražší, nejdelší – rodové prvenství.'],
+ ostatni:['Ostatní zajímavosti','Co se nevešlo do žádného okruhu, nebo k čemu máme zatím jen jedinou zprávu.']};
+const OKO=['valky','spojeni','majetek','domy','remesla','urady','vzdelani','rodina','jmena','svet','umrti','osudy','rekordy','ostatni'];
+const OKA_IDS={};
+const OKB={};
+function okRel(id){if(id in AG)return AG[id]<5?ancRel(AG[id],M[id].s):`${AG[id]-2}× pra${M[id].s!='F'?'dědeček':'babička'}`;
+ const r=relTo(root,id);if(r)return r;const A=upD(root),B=upD(id);let best=null;for(const x in A)if(x in B){const s=A[x][0]+B[x][0];if(!best||s<best[0]+best[1])best=[A[x][0],B[x][0],x]}
+ if(!best)return '';const [a,b,c]=best;const y=A[c][1];const F=M[id].s=='F';if(!y||!M[y])return '';
+ const w=b==1?(F?'sestra':'bratr'):b==2?(F?'sestřenice':'bratranec'):'příbuzn'+(F?'á':'ý');return `${w} předka ${maiden(M[y].n)} (${okRel(y)})`}
+function okClean(s){return s.replace(/\s*\*?\((?:[^()]*\b(?:sv\.|sn\.|fond)[^()]*)\)\*?/g,'').replace(/\(fond [^)]*\)\s*/g,'')}
+function md(s){return esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*\s][^*]*?[^*\s])\*/g,'<i>$1</i>')}
+function okruhPages(){const blood=i=>M[i]&&(i in AG||relTo.blood(root,i));
+ const by={};const add=(o,b)=>(by[o]=by[o]||[]).push(b);
+ // personal items grouped by person & okruh, dedupe same text
+ const seen={};const per={};
+ Object.entries(OKR.p||{}).forEach(([id,L])=>{if(!blood(id))return;L.forEach(([t,o])=>{const k=o+'|'+t;if(seen[k]){seen[k].ids.push(id);return}const e={t:okClean(t),o,ids:[id]};seen[k]=e;(per[o]=per[o]||[]).push(e)})});
+ const art=[];(OKR.a||[]).forEach(a=>{let ids=a.ids&&a.ids.length?a.ids:(Object.entries(OKA_IDS).find(([k])=>a.t.includes(k))||[0,[]])[1];if(!ids.some(i=>i in AG))return;
+  let x=okClean(a.x);let drop=0;x=x.split('\n').filter(l=>{for(const [nm,pid] of Object.entries(OKB))if(l.includes(nm)&&!blood(pid)){drop++;return false}return true}).join('\n');
+  if(drop)x=x.replace('nejméně sedm mužů','nejméně '+['','','','','','pět','šest','sedm'][7-drop]+' mužů');art.push({t:a.t,o:a.o,x})});
+ // count & move singletons
+ const cnt=o=>(per[o]||[]).length+art.filter(a=>a.o==o).length;
+ OKO.forEach(o=>{if(o!='ostatni'&&cnt(o)==1){(per[o]||[]).forEach(e=>{e.from=o;(per.ostatni=per.ostatni||[]).push(e)});art.filter(a=>a.o==o).forEach(a=>{a.from=a.o;a.o='ostatni'});per[o]=[]}});
+ const gen=e=>Math.min(...e.ids.map(i=>i in AG?AG[i]:50));const yr=e=>Math.min(...e.ids.map(i=>M[i].by||3000));
+ let first=true;
+ OKO.forEach(o=>{const A=art.filter(a=>a.o==o);const L=(per[o]||[]).slice().sort((a,b)=>gen(a)-gen(b)||yr(a)-yr(b));if(!A.length&&!L.length)return;
+  const blocks=[];
+  A.forEach(a=>{const parts=a.x.split(/\n+/).filter(s=>s.trim());parts.forEach((p,i)=>{const li=p.startsWith('- ');const body=li?`<div class="okb">❦</div><div>${md(p.slice(2))}</div>`:`<div style="grid-column:1/3">${md(p)}</div>`;
+   blocks.push(`<div class="oka${i==parts.length-1?' okl':''}">${i==0?`<h4>${esc(a.t)}</h4>`:''}<div class="okp">${body}</div></div>`)})});
+  // group personal items by first person
+  const grp=[];L.forEach(e=>{const k=e.ids.join(',');const g=grp.find(g=>g.k==k);if(g)g.L.push(e);else grp.push({k,ids:e.ids,L:[e]})});
+  grp.forEach(g=>{const who=g.ids.map(i=>{const p=M[i];return `${esc(maiden(p.n))}${p.by||p.dy?` <span class="oky">(${p.by||'?'}${p.dy?'–'+p.dy:''})</span>`:''}${okRel(i)?` · <i>${esc(okRel(i))}</i>`:''}`}).join('<br>');
+   blocks.push(`<div class="oki"><div class="okw">${who}</div>${g.L.map(e=>`<div class="okt">${esc(e.t)}</div>`).join('')}</div>`)});
+  pages.push({okr:o,blocks,chap:first?'Kapitola · Zajímavosti rodu':'Zajímavosti rodu',tocT:OKN[o][0],title:OKN[o][0],intro:esc(OKN[o][1])});first=false})}
+/* ---------- KNIHA ---------- */
+const ROM=['I.','II.','III.','IV.','V.','VI.','VII.','VIII.','IX.','X.','XI.','XII.','XIII.'];
+function fd(t){return t?`${t[2]}. ${t[1]}. ${t[0]}`:''}
+function ahn(){const A=[];(function w(id,n,g){if(!M[id]||g>12)return;A.push({id,n,g});w(M[id].f,2*n,g+1);w(M[id].m,2*n+1,g+1)})(root,1,0);return A}
+function titlePage(){const R=M[root];const A=ahn();const cx=335,cy=430,r0=70,rw=54,COLS=['#d9b86c','#a9bf7e','#d99a80','#9fb3b5'];let f='';
+ A.filter(a=>a.g>=1&&a.g<=5).forEach(({id,n,g})=>{const k=n-(1<<g),N=1<<g;const a0=Math.PI+k/N*Math.PI,a1=Math.PI+(k+1)/N*Math.PI;const ri=r0+(g-1)*rw,ro=ri+rw;
+  const P_=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];const [x1,y1]=P_(ri,a0),[x2,y2]=P_(ro,a0),[x3,y3]=P_(ro,a1),[x4,y4]=P_(ri,a1);
+  const line=g==1?(n==2?0:2):(n>>(g-2))-4;f+=`<path d="M${x1} ${y1}L${x2} ${y2}A${ro} ${ro} 0 0 1 ${x3} ${y3}L${x4} ${y4}A${ri} ${ri} 0 0 0 ${x1} ${y1}Z" fill="${COLS[line%4]}" fill-opacity="${.95-g*.1}" stroke="#f3ead8" stroke-width="1.5"/>`;
+  const am=(a0+a1)/2,rm=ri+rw/2;const p=M[id];let nm=g<=2?maiden(p.n):g<=3?maiden(p.n).replace(/^(\S)\S*/,'$1.'):maiden(p.n).split(' ').slice(-1)[0];const fs=[0,12,11,9.5,8.5,7.5][g];
+  let deg=am*180/Math.PI;let rot=deg+90;if(g>=3){rot=deg;if(deg>270)rot=deg;}
+  const [tx,ty]=P_(rm,am);const yr=p.by?(p.l?'*'+p.by:p.by+(p.dy?'–'+p.dy:'')):'';
+  if(g<=2)f+=`<text transform="translate(${tx},${ty}) rotate(${deg+90})" text-anchor="middle" style="font:600 ${fs}px Georgia" fill="#231b13">${esc(nm)}<tspan x="0" dy="13" style="font:italic ${fs-2}px Georgia">${yr}</tspan></text>`;
+  else{let r=deg;let flip=r>270||r<90;f+=`<text transform="translate(${tx},${ty}) rotate(${deg>270?deg:deg-180}) " text-anchor="middle" dy="3" style="font:600 ${fs}px Georgia" fill="#231b13">${esc(nm)}</text>`}});
+ f+=`<circle cx="${cx}" cy="${cy}" r="${r0-6}" fill="#f3ead8" stroke="#8c7a5c"/><text x="${cx}" y="${cy-22}" text-anchor="middle" style="font:italic 600 15px Georgia" fill="#7d2418">${esc(maiden(R.n).split(' ')[0])}</text><text x="${cx}" y="${cy-6}" text-anchor="middle" style="font:italic 600 13px Georgia" fill="#7d2418">${esc(maiden(R.n).split(' ').slice(1).join(' '))}</text>`;
+ const nA=Object.keys(G).length-1;const vs=new Set();Object.keys(G).forEach(i=>{M[i].pb&&vs.add(M[i].pb)});
+ const today=new Date();
+ pages.push({raw:`<div style="text-align:center;margin-top:60px"><div style="font:600 13px Georgia;letter-spacing:.5em;color:#9b2f22">KNIHA RODU</div><div style="font:italic 600 52px Georgia;margin:18px 0 6px;color:#231b13">${esc(maiden(R.n))}</div><div style="font:italic 17px Georgia;color:#4a3d2c">${R.by?'narozen'+(R.s=='F'?'a':'')+' '+R.by+(R.pb&&!R.l?' · '+esc(R.pb):''):''}</div>${ORN.replace('class="orn"','class="orn" style="margin:16px auto"')}</div><svg width="670" height="460" viewBox="0 0 670 460" style="display:block;margin:10px auto 0">${f}</svg>${legBox(lineLegend(COLS,.8))}<div style="text-align:center;font:italic 14px/1.6 Georgia;color:#4a3d2c;margin-top:24px">${nA} předků v ${Math.max(...Object.values(G))} generacích · ${vs.size} obcí<br>sestaveno ${today.getDate()}. ${today.getMonth()+1}. ${today.getFullYear()}</div>`,nopn:1})}
+function introPage(){const R=M[root];const gs=Object.entries(G).filter(([i,g])=>g>0);const old=gs.map(([i])=>M[i]).filter(p=>p.by).sort((a,b)=>a.by-b.by)[0];
+ const vc={};gs.forEach(([i])=>{const v=M[i].pb;if(v)vc[v]=(vc[v]||0)+1});const tv=Object.entries(vc).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+ const sn={};gs.forEach(([i,g])=>{if(g<=6){const s=maiden(M[i].n).split(' ').slice(-1)[0];sn[s]=1}});
+ const txt=`<p class="intro" style="font-size:16px">Tato kniha vypráví o předcích osoby ${esc(maiden(R.n))}. Z farních matrik, pozemkových knih, sčítání lidu a rodinných dokladů se podařilo dohledat ${gs.length} předků${old?`; nejstarší doložený je ${esc(maiden(old.n))}, narozen${old.s=='F'?'a':''} kolem roku ${old.by}`:''}.</p><p class="intro" style="font-size:16px">Rod žil po staletí na malém kousku země${tv.length?`, nejčastěji v obcích ${tv.slice(0,-1).join(', ')}${tv.length>1?' a ':''}${tv[tv.length-1]}`:''}. Byli to sedláci, chalupníci, řemeslníci a nádeníci, lidé, jejichž jména dnes známe jen ze zápisů farářů a písařů.</p><p class="intro" style="font-size:16px">Kniha nejdřív ukazuje, kde a kdy předkové žili. Pak má každý z nejbližších předků vlastní kartu s tím, co o něm víme. Následují domy a statky, kalendář rodu, vybrané příběhy a nakonec otázky, které zůstaly otevřené.</p><p style="font:italic 12px Georgia;color:#7a6a50;margin-top:30px">V knize se objevuje ${Object.keys(sn).length} příjmení předků do šesté generace. Údaje označené otazníkem jsou nejisté čtení nebo pravděpodobné ztotožnění.</p>`;
+ page('Úvod','Odkud pocházíme','',txt)}
+function ancRel(g,sx){const m=sx!='F';if(g==1)return m?'otec':'matka';return 'pra'.repeat(Math.max(0,g-2))+(m?'dědeček':'babička')}
+const GW=['','rodiče','prarodiče','praprarodiče','prapraprarodiče','4× prarodiče','5× prarodiče','6× prarodiče','7× prarodiče','8× prarodiče','9× prarodiče','10× prarodiče','11× prarodiče'];
+let AG={};
+function resid(x){const ids=[...new Set(x.ev.flatMap(e=>e[2]||[]))].filter(i=>i in AG&&AG[i]>0).sort((a,b)=>AG[a]-AG[b]||(M[a].by||0)-(M[b].by||0));if(!ids.length)return '';
+ return `<div class="rs"><b>Žili zde předkové:</b> ${ids.map(i=>`${esc(maiden(M[i].n))}${M[i].by?' ('+M[i].by+')':''} – <span class="rr">${ancRel(AG[i],M[i].s)}</span>`).join(' · ')}</div>`}
+function ancBlock(id,g){const p=M[id];let h=`<div class="ab"><div class="ht" style="font:600 10px Georgia;letter-spacing:.22em;color:#9b2f22">${ROM[g]} GENERACE · ${ancRel(g,p.s).toUpperCase()}</div><h3>${esc(p.n)}</h3>`;
+ if(p.l){return h+`<div class="kv"><i>Narození</i><span>${p.by||''}</span></div></div>`}
+ const rows=[];
+ if(p.b||p.bp||p.by)rows.push(['Narození',(p.b?fd(p.b):p.bp?'pokřtěn'+(p.s=='F'?'a':'')+' '+fd(p.bp):'kolem '+p.by)+(p.pb?', '+p.pb:'')]);
+ if(p.mx)rows.push(['Sňatek',p.mx]);
+ if(p.d||p.dy)rows.push(['Úmrtí',(p.d?fd(p.d):p.dy)+(p.pd?', '+p.pd:'')+(p.by&&p.dy?` (${p.dy-p.by} let)`:'')]);
+ if(p.o)rows.push(['Povolání',p.o]);
+ const hs=H.filter(x=>x.ev.some(e=>(e[2]||[]).includes(id))).map(x=>x.v+(x.no?' č. '+x.no:''));if(hs.length)rows.push(['Domy',[...new Set(hs)].join(', ')]);
+ h+='<div class="kv">'+rows.map(([a,b])=>`<i>${a}</i><span>${esc(b)}</span>`).join('')+'</div>';
+ const zz=(Z[id]||[]).concat(X.J&&X.J[id]?[X.J[id]]:[]).concat(X.V&&X.V[id]?['Výměnek: '+X.V[id]]:[]);
+ if(zz.length)h+='<ul class="zl">'+zz.map(t=>`<li>${esc(t)}</li>`).join('')+'</ul>';
+ return h+'</div>'}
+function ancPages(){const A=ahn().filter(a=>a.g>=1&&a.g<=4).sort((a,b)=>a.n-b.n);let g0=0;
+ A.forEach(a=>{if(a.g!=g0){pages.push({flow:1,newpage:1,chap:g0==0?'Kapitola':'' ,title:g0==0?'Předkové':'',intro:g0==0?'Karty nejbližších předků, generace po generaci. I. generací je hlavní osoba knihy, II. jsou rodiče, III. prarodiče, IV. praprarodiče a tak dál. U každého je to, co o něm víme z pramenů.':'',blocks:[]});g0=a.g}
+  pages[pages.length-1].blocks.push(ancBlock(a.id,a.g))})}
+
+function kinStories(){const out=[];const seen=new Set();
+ const ancD=id=>{const d={};const q=[[id,0]];while(q.length){const [x,n]=q.shift();if(!M[x]||(x in d&&d[x]<=n))continue;d[x]=n;[M[x].f,M[x].m].forEach(p=>p&&q.push([p,n+1]))}return d};
+ [root].concat(Object.keys(G)).forEach(c=>{const p=M[c];if(!p||!p.f||!p.m||!M[p.f]||!M[p.m])return;const k=p.f+'|'+p.m;if(seen.has(k))return;seen.add(k);
+  const A=ancD(p.f),B=ancD(p.m);const com=Object.keys(A).filter(x=>x in B&&x!=p.f&&x!=p.m);if(!com.length)return;
+  const min=com.filter(x=>!com.some(y=>y!=x&&(ancD(y)[x]>0)));if(!min.length)return;
+  min.sort((a,b)=>(A[a]+B[a])-(A[b]+B[b]));const best=min[0];const a=A[best],b=B[best];
+  const pair=min.filter(x=>A[x]==a&&B[x]==b).slice(0,2);const nm=pair.map(x=>maiden(M[x].n)).join(' a ');const yr=M[best].by;
+  const ord=['','prvním','druhém','třetím','čtvrtém','pátém','šestém','sedmém','osmém','devátém','desátém','jedenáctém','dvanáctém'];
+  const F=M[p.f],Mo=M[p.m];
+  const v=n=>(n==3||n==4?'ve ':'v ')+n+'.';
+  const path=(from,to)=>{const d=upD(from);const o=[];let x=to;while(x&&d[x]){o.push(x);x=d[x][1]}return o};
+  const unsure=[...path(p.f,best),...path(p.m,best)].some(x=>M[x]&&M[x].st=='p');
+  const t=`${maiden(F.n)}${F.by?' ('+F.by+')':''} a ${maiden(Mo.n)}${Mo.by?' ('+Mo.by+')':''} byli vzdálení příbuzní. ${pair.length>1?'Jejich společnými předky jsou':'Jejich společným předkem je'} ${nm}${yr&&pair.length>1?' ('+short(maiden(M[best].n)).split(' ')[0]+' se narodil'+(M[best].s=='F'?'a':'')+' kolem roku '+yr+')':yr?' (narozen'+(M[best].s=='F'?'a':'')+' kolem roku '+yr+')':''}. Od ${pair.length>1?'nich':M[best].s=='F'?'ní':'něj'} je ${maiden(F.n).split(' ')[0]} ${v(a)} pokolení a ${maiden(Mo.n).split(' ')[0]} ${v(b)} pokolení. Rodokmeny obou se tak sbíhají a stejní předkové se v knize objevují dvakrát.${unsure?' Některý článek tohoto spojení je zatím jen pravděpodobný.':''}`;
+  out.push([`${short(maiden(F.n)).split(' ').slice(-1)[0]} a ${short(maiden(Mo.n)).split(' ').slice(-1)[0]}: příbuzní manželé`,t,a+b])});
+ return out.sort((x,y)=>x[2]-y[2]).map(x=>[x[0],x[1]])}
+function storyPage(){let L=CUR[root];if(!L){L=[];Object.entries(G).filter(([i,g])=>g>0&&Z[i]).sort((a,b)=>a[1]-b[1]).forEach(([i])=>{const t=Z[i].slice().sort((a,b)=>b.length-a.length)[0];L.push([maiden(M[i].n).split(', ')[0]+(M[i].by?' ('+M[i].by+')':''),t])});L=L.slice(0,9)}
+ L=L.concat(kinStories());pages.push({flow:1,newpage:1,chap:'Kapitola',title:'Příběhy rodu',intro:'Vybrané zajímavosti z životů předků a příbuzenská spojení mezi manželi v rodokmenu.',blocks:L.map(([t,x])=>`<div class="st"><h4>${esc(t)}</h4><p>${esc(x)}</p></div>`)})}
+function statsPage(){const gs=Object.entries(G).filter(([i,g])=>g>0);const byg={};gs.forEach(([i,g])=>byg[g]=(byg[g]||0)+1);
+ const life=gs.map(([i])=>M[i]).filter(p=>p.by&&p.dy&&!p.l&&p.dy>p.by);const avg=life.length?Math.round(life.reduce((s,p)=>s+p.dy-p.by,0)/life.length):'–';const lon=life.sort((a,b)=>(b.dy-b.by)-(a.dy-a.by))[0];
+ const fnm=s=>{const c={};gs.forEach(([i])=>{const p=M[i];if(p.s==s){const f=p.n.split(' ')[0];c[f]=(c[f]||0)+1}});return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,3)};
+ const old=gs.map(([i])=>M[i]).filter(p=>p.by).sort((a,b)=>a.by-b.by)[0];const vs=new Set();gs.forEach(([i])=>M[i].pb&&vs.add(M[i].pb));
+ let h=`<div class="nums"><div><b>${gs.length}</b><span>známých předků</span></div><div><b>${old?old.by:'–'}</b><span>rok narození nejstaršího předka</span></div><div><b>${vs.size}</b><span>obcí narození</span></div><div><b>${avg}</b><span>let – průměrný věk dožití</span></div><div><b>${lon?lon.dy-lon.by:'–'}</b><span>let se dožil${lon&&lon.s=='F'?'a':''} ${lon?esc(maiden(lon.n)):''}</span></div><div><b>${Object.keys(byg).length}</b><span>generací</span></div></div>`;
+ h+=`<h3 style="font:italic 600 18px Georgia;margin:26px 0 6px">Předkové podle generací</h3><div class="kv" style="grid-template-columns:120px 1fr">`+Object.keys(byg).sort((a,b)=>a-b).map(g=>`<i>${ROM[g]} generace (${GW[g]})</i><span>${byg[g]} z ${1<<g} možných</span>`).join('')+'</div>';
+ h+=`<h3 style="font:italic 600 18px Georgia;margin:22px 0 6px">Nejčastější jména</h3><div class="kv" style="grid-template-columns:120px 1fr"><i>muži</i><span>${fnm('M').map(x=>x[0]+' ('+x[1]+'×)').join(', ')}</span><i>ženy</i><span>${fnm('F').map(x=>x[0]+' ('+x[1]+'×)').join(', ')}</span></div>`;
+ page('Kapitola','Rod v číslech','',h)}
+function openPage(){const L=Object.entries(G).filter(([i,g])=>g>=1&&g<=7&&!M[i].f&&!M[i].m&&!M[i].l).sort((a,b)=>a[1]-b[1]);
+ let h='<p class="intro">U těchto předků zatím neznáme rodiče. Matriky často končí, jsou nečitelné nebo předek přišel odjinud. Každý nový doklad od rodiny může příběh posunout dál.</p>';
+ const byg={};L.forEach(([i,g])=>(byg[g]=byg[g]||[]).push(i));
+ h+=Object.keys(byg).map(g=>`<div style="margin-bottom:8px"><div style="font:600 10px Georgia;letter-spacing:.22em;color:#9b2f22">${ROM[g]} GENERACE · ${GW[g].toUpperCase()}</div><div style="font:13px/1.55 Georgia">${byg[g].map(i=>esc(maiden(M[i].n))+(M[i].by?' ('+M[i].by+')':'')).join(' · ')}</div></div>`).join('');
+ page('Kapitola','Co zůstalo otevřené','',h)}
+
+/* ---------- POKRAČOVATELÉ ---------- */
+const CH={};P.forEach(p=>[p.f,p.m].forEach(x=>{if(x&&M[x])(CH[x]=CH[x]||[]).push(p.id)}));
+function upD(id){const d={};const q=[[id,0,null]];while(q.length){const [x,n,via]=q.shift();if(!M[x]||x in d)continue;d[x]=[n,via];[M[x].f,M[x].m].forEach(p=>p&&q.push([p,n+1,x]))}return d}
+function relTo(me,id){if(me==id)return 'já';const A=upD(me),B=upD(id);let best=null;for(const x in A)if(x in B){const s=A[x][0]+B[x][0];if(!best||s<best[0]+best[1])best=[A[x][0],B[x][0],x]}
+ const F=M[id].s=='F';if(best){const [a,b]=best;const T={'1,0':['otec','matka'],'2,0':['děda','babička'],'3,0':['praděda','prababička'],'0,1':['syn','dcera'],'0,2':['vnuk','vnučka'],'0,3':['pravnuk','pravnučka'],'1,1':['bratr','sestra'],'2,1':['strýc','teta'],'3,1':['prastrýc','prateta'],'1,2':['synovec','neteř'],'2,2':['bratranec','sestřenice'],'1,3':['prasynovec','praneteř']};
+  const t=T[a+','+b];if(t){let r=t[F?1:0];if(a==1&&b==1){const pa=[M[me].f,M[me].m],pb=[M[id].f,M[id].m];const sh=pa.filter(x=>x&&pb.includes(x)).length;if(sh==1)r=(F?'nevlastní sestra':'nevlastní bratr')}return r}
+  if(a==2&&b==3){const par=[M[id].f,M[id].m].find(x=>x&&B[x]&&B[x][0]==b-1&&x in B);const pp=M[par];return (F?'dcera ':'syn ')+(pp&&pp.s=='F'?'sestřenice':'bratrance')}
+  if(a==2&&b==4)return F?'vnučka bratrance/sestřenice':'vnuk bratrance/sestřenice';
+  return ''}
+ // spouse of blood relative
+ const sp=(M[id].p||[]).find(x=>M[x]&&relTo.blood(me,x));if(sp){const r=relTo(me,sp);const S={'já':M[sp].s=='M'?'':'','bratr':'švagrová','sestra':'švagr','syn':'snacha','dcera':'zeť','strýc':'teta','teta':'strýc','otec':'matka','matka':'otec','děda':'babička','babička':'děda','vnuk':'manželka vnuka','vnučka':'manžel vnučky','bratranec':'manželka bratrance','sestřenice':'manžel sestřenice','synovec':'manželka synovce','neteř':'manžel neteře'};return S[r]||''}
+ return ''}
+relTo.blood=(me,x)=>{const A=upD(me),B=upD(x);for(const k in A)if(k in B)return true;return false};
+function pokPage(a,b){if(!a&&!b)return;const pa=M[a]||M[b],pb=a&&b?M[b]:null;const kids=[...new Set([...(CH[a]||[]),...(CH[b]||[])])];
+ const desc=id=>(CH[id]||[]).slice().sort((x,y)=>(M[x].by||9999)-(M[y].by||9999));
+ let depth=0;(function d(ids,g){if(!ids.length)return;depth=Math.max(depth,g);ids.forEach(i=>d(desc(i),g+1))})(kids,1);
+ const NC=depth+1,CG=16,CW=Math.floor((670-(NC-1)*CG)/NC),VG=7;
+ const fsN=CW>150?12:11,fsS=CW>150?10.5:9.5;
+ const sps=id=>(M[id].p||[]).filter(x=>M[x]);
+ const yrs=p=>p.l?(p.by?'* '+p.by:''):(p.by?(p.by+(p.dy?'–'+p.dy:'')):(p.dy?'† '+p.dy:''));
+ const lines=(id,top)=>{const p=M[id];const L=[[maiden(p.n),`700 ${fsN}px Georgia`,'#231b13']];const y=yrs(p);if(y)L.push([y,`${fsS}px Georgia`,'#4a3d2c']);const r=relTo(root,id);if(r)L.push([r,`italic 600 ${fsS+.5}px Georgia`,'#9b2f22']);
+  if(!top){const ss=sps(id);ss.forEach((s,i)=>{const q=M[s];const rr=relTo(root,s);L.push([(ss.length>1?(i+1)+'. ':'')+'⚭ '+maiden(q.n)+(q.by?' '+(q.l?'*':'')+q.by:'')+(rr?' · '+rr:''),`${fsS}px Georgia`,ss.length>1?SC[i%4]:'#6b4a3a'])})}return L};
+ const fit=(t,f,w)=>{if(tw(t,f)<=w)return [t];const words=t.split(' ');const out=[];let cur='';words.forEach(x=>{const n=cur?cur+' '+x:x;if(tw(n,f)<=w)cur=n;else{if(cur)out.push(cur);cur=x}});if(cur)out.push(cur);return out};
+ const wrapL=(L)=>{const o=[];L.forEach(([t,f,c])=>fit(t,f,CW-14).forEach(x=>o.push([x,f,c])));return o};
+ const lh=f=>parseFloat(f.match(/(\d+(\.\d+)?)px/)[1])*1.32;
+ const ch=id=>wrapL(lines(id)).reduce((s,l)=>s+lh(l[1]),0)+10;
+ const Hh=(id,g)=>{const c=desc(id);const own=ch(id);if(!c.length)return own;return Math.max(own,c.reduce((t,k)=>t+Hh(k,g+1)+VG,-VG))};
+ let s='';const SC=['#8c2a1c','#2f6b4f','#3b5b9a','#9a6a1c'];const mark=(par,c)=>{const ss=sps(par);if(ss.length<2)return null;const i=ss.findIndex(x=>M[c].f==x||M[c].m==x);return i<0?null:i};const card=(id,x,y,top,mk)=>{const L=wrapL(lines(id,top));const h=L.reduce((t,l)=>t+lh(l[1]),0)+10;const p=M[id];const F=p.s=='F';
+  let o=`<rect x="${x}" y="${y}" width="${CW}" height="${h}" rx="6" fill="${F?'#f7e9e4':'#e9eef2'}" stroke="${F?'#c99a8e':'#94a8b8'}"/>`;if(mk!=null)o+=`<rect x="${x}" y="${y+4}" width="4.5" height="${h-8}" rx="2" fill="${SC[mk%4]}"/>`;let yy=y+5;L.forEach(([t,f,c])=>{yy+=lh(f)*.82;o+=`<text x="${x+7}" y="${yy}" style="font:${f}" fill="${c}">${esc(t)}</text>`;yy+=lh(f)*.18});return [o,h]};
+ const lay=(id,g,y0,mk)=>{const c=desc(id);const hh=Hh(id,g);const x=g*(CW+CG);let cy=[];let yy=y0+(hh-(c.length?c.reduce((t,k)=>t+Hh(k,g+1)+VG,-VG):0))/2;
+  c.forEach(k=>{cy.push(lay(k,g+1,yy,mark(id,k)));yy+=Hh(k,g+1)+VG});const own=ch(id);const ty=cy.length?(cy[0]+cy[cy.length-1])/2-own/2:y0+(hh-own)/2;const yC=Math.max(y0,Math.min(ty,y0+hh-own));
+  const [o,h]=card(id,x,yC,false,mk);s+=o;if(cy.length){const px=x+CW,mx=px+CG/2,py=yC+h/2;s=`<path d="M${px},${py}H${mx}M${mx},${Math.min(py,...cy)}V${Math.max(py,...cy)}${cy.map(c=>`M${mx},${c}H${px+CG}`).join('')}" fill="none" stroke="#a8936f" stroke-width="1.2"/>`+s}return yC+h/2};
+ // couple column
+ const totH=kids.reduce((t,k)=>t+Hh(k,1)+VG,-VG);let yy=0;const cy=[];kids.sort((x,y)=>(M[x].by||9999)-(M[y].by||9999)).forEach(k=>{cy.push(lay(k,1,yy));yy+=Hh(k,1)+VG});
+ const [o1,h1]=card(pa.id,0,0,true);const [o2,h2]=pb?card(pb.id,0,0,true):['',0];const ch2=h1+(pb?h2+22:0);const top=Math.max(0,(totH-ch2)/2);
+ let cs=card(pa.id,0,top,true)[0];if(pb){cs+=`<text x="${CW/2}" y="${top+h1+16}" text-anchor="middle" style="font:15px Georgia" fill="#9b2f22">⚭</text>`+card(pb.id,0,top+h1+22,true)[0]}
+ const midy=top+ch2/2;const mx=CW+CG/2;s=`<path d="M${CW},${midy}H${mx}M${mx},${Math.min(midy,...cy)}V${Math.max(midy,...cy)}${cy.map(c=>`M${mx},${c}H${CW+CG}`).join('')}" fill="none" stroke="#a8936f" stroke-width="1.2"/>`+s+cs;
+ const H_=Math.max(totH,ch2);const maxH=720;const k=H_>maxH?maxH/H_:1;
+ let hdr='';for(let g=1;g<NC;g++)hdr+=`<text x="${(g*(CW+CG)+CW/2)*k}" y="10" text-anchor="middle" style="font:600 ${NC>4?8:9.5}px Georgia;letter-spacing:${NC>4?'.06em':'.18em'}" fill="#9b2f22">${(NC>4?['','DĚTI','VNOUČATA','PRAVNOUČATA','PRAPRAVNOUČ.','3× PRAVNOUČ.']:['','DĚTI','VNOUČATA','PRAVNOUČATA','PRAPRAVNOUČATA'])[g]||''}</text>`;
+ const nm=pb?`${short(maiden(pa.n)).split(' ')[0]} ${short(maiden(pa.n)).split(' ').slice(-1)[0]==short(maiden(pb.n)).split(' ').slice(-1)[0]?'':''}`:'';
+ const title=pb?`${esc(short(maiden(pa.n)))}<br>a ${esc(short(maiden(pb.n)))}`:`${esc(short(maiden(pa.n)))}`;
+ const cnt=new Set();(function d(ids){ids.forEach(i=>{if(!cnt.has(i)){cnt.add(i);d(desc(i))}})})(kids);
+ pages.push({chap:'Pokračovatelé rodu · potomci manželů',tocT:'Pokračovatelé rodu: '+short(maiden(pa.n))+(pb?' a '+short(maiden(pb.n)):''),title:`<span style="font-size:30px;line-height:1.15;display:block">${title}</span>`,intro:`${cnt.size} potomků ve ${NC-1} generacích. Červeně je uveden vztah každého k osobě ${esc(maiden(M[root].n))}.`,
+  body:`<svg width="670" height="${H_*k+20}" viewBox="0 0 670 ${H_*k+20}">${hdr}<g transform="translate(0,18) scale(${k})">${s}</g></svg>`+legBox(['<span style="display:inline-flex;align-items:center;gap:6px"><span style="display:inline-block;width:18px;height:11px;background:#e9eef2;border:1px solid #94a8b8;border-radius:2px"></span>muž</span>','<span style="display:inline-flex;align-items:center;gap:6px"><span style="display:inline-block;width:18px;height:11px;background:#f7e9e4;border:1px solid #c99a8e;border-radius:2px"></span>žena</span>',`<span><b style="color:#9b2f22;font-style:italic">červeně</b> vztah k osobě ${esc(maiden(M[root].n))}</span>`,'<span>⚭ manžel/manželka, partner/partnerka</span>','<span style="display:inline-flex;align-items:center;gap:5px"><span style="display:inline-block;width:5px;height:12px;background:#8c2a1c"></span><span style="display:inline-block;width:5px;height:12px;background:#2f6b4f"></span>barevný proužek = z kterého vztahu dítě je (podle čísla u ⚭)</span>','<span>u žijících jen rok narození</span>'])})}
+function pokPages(){const R=M[root];[R.f,R.m].forEach(par=>{if(par&&M[par])pokPage(M[par].f,M[par].m)})}
+/* ---------- RENDER ---------- */
+function render(){G=ancestors(root);AG={};ahn().forEach(a=>{if(!(a.id in AG)||a.g<AG[a.id])AG[a.id]=a.g});pages=[];const sel=document.getElementById('sel').value;
+ if(sel=='pok'){pokPages()}else if(sel=='okr'){okruhPages()}else if(sel=='fan'){researchPage();fanPage()}else if(sel=='zap'){zapisPage()}else if(sel=='eta'){etapyPages()}else if(sel=='book'){titlePage();pages.push({toc:1});researchPage();fanPage();introPage();mapPage();tlPage();ancPages();domPages();zapisPage();calPage();okruhPages();etapyPages();pokPages();statsPage();openPage()}
+ else{if(sel=='all'||sel=='map')mapPage();if(sel=='all'||sel=='tl')tlPage();if(sel=='all'||sel=='cal')calPage();if(sel=='all'||sel=='dom')domPages();}
+ const book=document.getElementById('book');book.innerHTML='';let pn=0;
+ const sc=Math.min(1,(innerWidth-16)/794);
+ function newPage(p){pn++;const pw=document.createElement('div');pw.className='pw';pw.style.width=794*sc+'px';pw.style.height=1123*sc+'px';const pg=document.createElement('div');pg.className='page';pg.style.transform=`scale(${sc})`;pg.innerHTML=head(p)+'<div class="body"></div>'+`<div class="pn">— ${pn} —</div>`;pw.appendChild(pg);book.appendChild(pw);return pg}
+ let hp=null,first=true;const LIM=1123-70;
+ const TOC=[];let tocPg=null;
+ pages.forEach(p=>{
+  if(p.raw){if(p.tocT)TOC.push([p.tocT,pn+1]);const pg=newPage({});pg.querySelector('.rh').remove();pg.querySelector('.body').innerHTML=p.raw;if(p.nopn)pg.querySelector('.pn').remove();hp=null;return}
+  if(p.toc){tocPg=newPage({chap:'',title:''});tocPg.querySelector('.body').innerHTML='<div class="tt" style="margin-top:20px">Obsah</div>'+ORN+'<div class="toc"></div>';hp=null;return}
+  if(p.chap&&p.title&&p.tocT!=='')TOC.push([p.tocT||p.title,pn+1]);
+  if(p.okr){let fp=newPage(p);let body=fp.querySelector('.body');const pr0=()=>fp.getBoundingClientRect();
+   p.blocks.forEach(b=>{const d=document.createElement('div');d.innerHTML=b;const el=d.firstElementChild;body.appendChild(el);const r=el.getBoundingClientRect();if((r.bottom-pr0().top)/sc>LIM-6){el.remove();fp=newPage({chap:'Zajímavosti rodu',title:OKN[p.okr][0]+' <span style="font-size:18px;color:#7a6a50">– pokračování</span>',tocT:''});body=fp.querySelector('.body');body.appendChild(el)}});
+   const last=body.lastElementChild;const top=last?(last.getBoundingClientRect().bottom-pr0().top)/sc+14:300;const bot=1123-62;const h=bot-top;
+   if(h>60&&OKS[p.okr]){const W=794-124;let svg=OKS[p.okr].replace(/viewBox="[^"]*"/,h<W*0.42?`viewBox="0 ${720-Math.min(720,900*h/W)} 900 ${Math.min(720,900*h/W)}"`:'viewBox="0 0 900 720"').replace('<svg ',`<svg preserveAspectRatio="xMidYMax slice" style="display:block;width:100%;height:100%" `);
+    const d=document.createElement('div');d.style.cssText=`position:absolute;left:62px;right:62px;top:${top}px;height:${h}px;overflow:hidden`;d.innerHTML=svg;fp.appendChild(d);const pn=fp.querySelector('.pn');if(pn){pn.style.cssText+=';bottom:8px;z-index:2'}}
+   hp=null;return}
+  if(p.flow){let fp=newPage(p);let body=fp.querySelector('.body');p.blocks.forEach(b=>{const d=document.createElement('div');d.innerHTML=b;const el=d.firstElementChild;body.appendChild(el);const r=el.getBoundingClientRect(),pr=fp.getBoundingClientRect();if((r.bottom-pr.top)/sc>LIM){el.remove();fp=newPage({});body=fp.querySelector('.body');body.appendChild(el)}});hp=null;return}
+  if(p.domstart){let pg=newPage(p);const body=pg.querySelector('.body');body.innerHTML=`<div style="display:flex;gap:16px"><div style="flex:0 0 400px">${p.map}</div><div class="dl" style="flex:1;min-width:0"></div></div>`;let dl=body.querySelector('.dl');
+   p.list.forEach(b=>{const d=document.createElement('div');d.innerHTML=b;const el=d.firstElementChild;dl.appendChild(el);const r=el.getBoundingClientRect(),pr=pg.getBoundingClientRect();if((r.bottom-pr.top)/sc>LIM){el.remove();pg=newPage({});const bd=pg.querySelector('.body');bd.innerHTML='<div class="dl" style="columns:2;column-gap:24px"></div>';dl=bd.querySelector('.dl');dl.appendChild(el)}});
+   hp=null;first=false;return}
+  if(!p.house){const pg=newPage(p);pg.querySelector('.body').innerHTML=p.body;hp=null;return}
+  const x=p.house;const mk=(cont)=>{const d=document.createElement('div');d.className='hs';d.innerHTML=(cont?'':miniMap(x.v,String(x.no||'')))+`<div class="ht">${x._i?x._i+'. · ':''}${esc(x.v)}${x.no?' č. '+esc(x.no):''}${cont?' · pokračování':''}</div><h3>${esc(x.t||'')}</h3>`+(cont?'':resid(x));return d};
+  if(!hp){hp=newPage({});first=false}
+  let body=hp.querySelector('.body');if(body.children.length){const hr=document.createElement('hr');hr.className='sep';body.appendChild(hr)}
+  let blk=mk(false);body.appendChild(blk);
+  const bottom=()=>{const r=blk.getBoundingClientRect(),pr=hp.getBoundingClientRect();return (r.bottom-pr.top)/sc};
+  if(bottom()>LIM-60){blk.remove();if(body.lastChild&&body.lastChild.className=='sep')body.lastChild.remove();hp=newPage({});body=hp.querySelector('.body');blk=mk(false);body.appendChild(blk)}
+  x.ev.forEach(e=>{const r=document.createElement('div');r.className='ev';r.innerHTML=`<b>${esc(e[0])}</b><span>${esc(e[1])}</span>`;blk.appendChild(r);
+   if(bottom()>LIM){r.remove();hp=newPage({});body=hp.querySelector('.body');blk=mk(true);body.appendChild(blk);blk.appendChild(r)}})});
+ if(tocPg)tocPg.querySelector('.toc').innerHTML=TOC.map(([t,n])=>`<div><span>${esc(t)}</span><span>${n}</span></div>`).join('');
+ const n=Object.keys(G).length-1;document.getElementById('who').textContent=`${maiden(M[root].n)}: ${n} předků v kartotéce, ${pn} ${pn<5?'listy':'listů'} A4.`;
+ history.replaceState(null,'','#o='+root)}
+const q=document.getElementById('q'),res=document.getElementById('res');const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+q.oninput=()=>{const t=norm(q.value.trim());if(t.length<2){res.style.display='none';return}const hs=P.filter(p=>norm(p.n).includes(t)&&(p.f||p.m)).slice(0,30);res.innerHTML=hs.map(p=>`<div data-id="${p.id}">${esc(p.n)}<small>${p.by||''}</small></div>`).join('')||'<div>Nic nenalezeno</div>';res.style.display='block'};
+res.onclick=e=>{const d=e.target.closest('[data-id]');if(!d)return;res.style.display='none';q.value='';root=d.dataset.id;render()};
+document.getElementById('sel').onchange=render;let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,200)});
+render();
+</script></body></html>
